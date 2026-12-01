@@ -1,4 +1,25 @@
 <header class="mrd-navbar p-component">
+  <ng-template #languageSwitch let-labelId>
+    <span class="visually-hidden" [id]="labelId">{{ i18n.t('Lingua dell’interfaccia') }}</span>
+    <p-selectbutton
+      class="mrd-navbar__language-switch"
+      [options]="languageOptions"
+      optionLabel="label"
+      optionValue="value"
+      [ngModel]="i18n.language()"
+      (ngModelChange)="i18n.setLanguage($event)"
+      [allowEmpty]="false"
+      [ariaLabelledBy]="labelId"
+      size="small"
+    >
+      <ng-template #item let-language>
+        <span class="mrd-navbar__language-option">
+          <img class="mrd-navbar__language-flag" [src]="language.flag" alt="" aria-hidden="true" />
+          <span>{{ language.label }}</span>
+        </span>
+      </ng-template>
+    </p-selectbutton>
+  </ng-template>
   <div class="mrd-navbar__inner">
     <!-- Brand -->
     <a routerLink="/" class="mrd-navbar__brand" aria-label="Mr D Twice – Home">
@@ -7,7 +28,7 @@
     </a>
 
     <!-- Navigazione desktop -->
-    <nav class="mrd-navbar__navigation" aria-label="Navigazione principale">
+    <nav class="mrd-navbar__navigation" [attr.aria-label]="i18n.t('Navigazione principale')">
       <ul class="mrd-navbar__links" role="list">
         @for (item of navigationItems; track item.route) {
           <li>
@@ -17,7 +38,7 @@
               [attr.aria-current]="activeRoute() === item.route ? 'page' : null"
             >
               <i [class]="item.icon" aria-hidden="true"></i>
-              <span>{{ item.label }}</span>
+              <span>{{ i18n.t(item.label) }}</span>
             </a>
           </li>
         }
@@ -28,7 +49,14 @@
 
     <!-- CTA Button — usa p-button direttamente, il tema Aura applica i token primary -->
     <div class="mrd-navbar__actions">
-      <p-button label="+ Aggiungi" (onClick)="apriModaleNuovoLuogo()" size="small"></p-button>
+      <ng-container
+        *ngTemplateOutlet="languageSwitch; context: { $implicit: 'desktop-language-label' }"
+      />
+      <p-button
+        [label]="i18n.t('+ Aggiungi')"
+        (onClick)="apriModaleNuovoLuogo()"
+        size="small"
+      ></p-button>
     </div>
 
     <!-- Mobile hamburger -->
@@ -38,8 +66,8 @@
       (click)="toggleMenu()"
       [attr.aria-expanded]="menuOpen"
       aria-controls="mrd-mobile-menu"
-      [attr.aria-label]="menuOpen ? 'Chiudi menu' : 'Apri menu'"
-      [pTooltip]="menuOpen ? 'Chiudi menu' : 'Apri menu'"
+      [attr.aria-label]="i18n.t(menuOpen ? 'Chiudi menu' : 'Apri menu')"
+      [pTooltip]="i18n.t(menuOpen ? 'Chiudi menu' : 'Apri menu')"
       tooltipPosition="bottom"
     >
       <span></span>
@@ -53,7 +81,7 @@
     id="mrd-mobile-menu"
     class="mrd-navbar__mobile-menu"
     [class.is-open]="menuOpen"
-    aria-label="Navigazione mobile"
+    [attr.aria-label]="i18n.t('Navigazione mobile')"
   >
     @for (item of navigationItems; track item.route) {
       <a
@@ -62,16 +90,19 @@
         [attr.aria-current]="activeRoute() === item.route ? 'page' : null"
         (click)="menuOpen = false"
       >
-        {{ item.label }}
+        {{ i18n.t(item.label) }}
       </a>
     }
 
-    <button
-      type="button"
-      (click)="apriModaleNuovoLuogo(); menuOpen = false"
-      class="mrd-navbar__mobile-cta"
-    >
-      + Aggiungi
-    </button>
+    <div class="mrd-navbar__mobile-actions">
+      <ng-container
+        *ngTemplateOutlet="languageSwitch; context: { $implicit: 'mobile-language-label' }"
+      />
+      <p-button
+        [label]="i18n.t('+ Aggiungi')"
+        (onClick)="apriModaleNuovoLuogo(); menuOpen = false"
+        size="small"
+      />
+    </div>
   </nav>
 </header>

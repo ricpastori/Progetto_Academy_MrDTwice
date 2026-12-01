@@ -20,7 +20,9 @@
             class="content-image-placeholder"
             [ngClass]="'content-image-placeholder-' + subTag().tag_id"
             role="img"
-            [attr.aria-label]="'Immagine non disponibile per ' + content().place"
+            [attr.aria-label]="
+              i18n.t('Immagine non disponibile per {place}', { place: content().place })
+            "
           >
             <i class="ph" [ngClass]="categoryIcon()" aria-hidden="true"></i>
           </div>
@@ -43,14 +45,17 @@
     </ng-template>
 
     <ng-template #footer>
-      <div class="reaction" role="group" aria-label="Valutazioni del contenuto">
+      <div class="reaction" role="group" [attr.aria-label]="i18n.t('Valutazioni del contenuto')">
         <button
           type="button"
           class="reaction-btn"
           [attr.aria-label]="
-            'Metti mi piace a ' + content().place + '. Totale mi piace: ' + likes()
+            i18n.t('Metti mi piace a {place}. Totale mi piace: {count}', {
+              place: content().place,
+              count: likes(),
+            })
           "
-          pTooltip="Mi piace"
+          [pTooltip]="i18n.t('Mi piace')"
           tooltipPosition="top"
           (click)="addLike()"
         >
@@ -63,9 +68,12 @@
           type="button"
           class="reaction-btn"
           [attr.aria-label]="
-            'Segna come non mi piace ' + content().place + '. Totale non mi piace: ' + dislikes()
+            i18n.t('Segna come non mi piace {place}. Totale non mi piace: {count}', {
+              place: content().place,
+              count: dislikes(),
+            })
           "
-          pTooltip="Non mi piace"
+          [pTooltip]="i18n.t('Non mi piace')"
           tooltipPosition="top"
           (click)="addDislike()"
         >
@@ -79,7 +87,7 @@
         </button>
 
         <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
-          {{ reactionAnnouncement() }}
+          {{ i18n.t(reactionAnnouncement(), { place: content().place, count: reactionCount() }) }}
         </span>
       </div>
     </ng-template>
@@ -93,8 +101,8 @@
       regionId: regionId(),
       tagId: tagId(),
     }"
-    [attr.aria-label]="'Apri la scheda di ' + content().place"
-    [pTooltip]="'Apri ' + content().place"
+    [attr.aria-label]="i18n.t('Apri la scheda di {place}', { place: content().place })"
+    [pTooltip]="i18n.t('Apri {place}', { place: content().place })"
     tooltipPosition="top"
   ></a>
 </article>

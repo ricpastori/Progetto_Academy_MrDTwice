@@ -9,7 +9,7 @@
 
       <span class="results-count" aria-live="polite">
         {{ filteredContent().length }}
-        {{ filteredContent().length === 1 ? 'luogo trovato' : 'luoghi trovati' }}
+        {{ i18n.t(filteredContent().length === 1 ? 'luogo trovato' : 'luoghi trovati') }}
       </span>
     </div>
 
@@ -20,8 +20,8 @@
           pInputText
           type="search"
           [(ngModel)]="searchText"
-          placeholder="Cerca un luogo..."
-          aria-label="Cerca un luogo"
+          [placeholder]="i18n.t('Cerca un luogo...')"
+          [attr.aria-label]="i18n.t('Cerca un luogo')"
           [fluid]="true"
         />
       </p-iconfield>
@@ -29,21 +29,23 @@
       <p-select
         styleClass="city-select"
         [options]="cities"
+        optionLabel="label"
+        optionValue="value"
         [(ngModel)]="selectedCity"
-        placeholder="Tutte le città"
+        [placeholder]="i18n.t('Tutte le città')"
         [filter]="true"
-        [showClear]="!!selectedCity && selectedCity !== 'Tutte le città'"
+        [showClear]="!!selectedCity"
         [fluid]="true"
         appendTo="body"
-        ariaLabel="Filtra per città"
+        [ariaLabel]="i18n.t('Filtra per città')"
       />
     </div>
   </header>
 
   <div class="content-layout">
-    <aside class="filters" aria-label="Filtri dei luoghi">
+    <aside class="filters" [attr.aria-label]="i18n.t('Filtri dei luoghi')">
       <fieldset class="filter-group">
-        <legend>Ordina per</legend>
+        <legend>{{ i18n.t('Ordina per') }}</legend>
 
         @for (option of sortOptions; track option.value) {
           <div class="filter-option">
@@ -53,13 +55,13 @@
               [value]="option.value"
               [(ngModel)]="sortType"
             />
-            <label [for]="'sort-' + option.value">{{ option.label }}</label>
+            <label [for]="'sort-' + option.value">{{ i18n.t(option.label) }}</label>
           </div>
         }
       </fieldset>
 
       <fieldset class="filter-group">
-        <legend>Sottocategorie</legend>
+        <legend>{{ i18n.t('Sottocategorie') }}</legend>
 
         @for (subTag of filteredSubTags(); track subTag.id) {
           <div class="filter-option">
@@ -72,12 +74,12 @@
             <label [for]="'subtag-' + subTag.id">{{ subTag.name }}</label>
           </div>
         } @empty {
-          <p class="filters-empty">Nessuna sottocategoria</p>
+          <p class="filters-empty">{{ i18n.t('Nessuna sottocategoria') }}</p>
         }
       </fieldset>
     </aside>
 
-    <section class="results" aria-label="Luoghi trovati">
+    <section class="results" [attr.aria-label]="i18n.t('Luoghi trovati')">
       <div class="cards">
         @for (item of filteredContent(); track item.id) {
           <app-card-content-component
@@ -89,8 +91,8 @@
         } @empty {
           <div class="empty-state">
             <span aria-hidden="true"><i class="ph ph-magnifying-glass"></i></span>
-            <h2>Nessun risultato trovato</h2>
-            <p>Prova a modificare la ricerca o i filtri selezionati.</p>
+            <h2>{{ i18n.t('Nessun risultato trovato') }}</h2>
+            <p>{{ i18n.t('Prova a modificare la ricerca o i filtri selezionati.') }}</p>
           </div>
         }
       </div>

@@ -7,7 +7,9 @@
 
   @if (pageLoading()) {
     <section class="region-detail-loading" role="status" aria-live="polite" aria-busy="true">
-      <span class="visually-hidden">Caricamento del dettaglio della regione in corso.</span>
+      <span class="visually-hidden">{{
+        i18n.t('Caricamento del dettaglio della regione in corso.')
+      }}</span>
       <p-skeleton styleClass="cover-skeleton" />
 
       <div class="category-skeletons">
@@ -26,7 +28,7 @@
   } @else if (currentRegion(); as region) {
     <app-details-cover
       class="region-cover"
-      [src]="getRegionImage(region.name)"
+      [src]="region.image || getRegionImage(region.canonical_name ?? region.name)"
       [alt]="region.name"
       [title]="region.name"
       [subtitle]="region.description"
@@ -36,7 +38,7 @@
 
     @if (tags().length) {
       <section class="available-categories" aria-labelledby="available-categories-title">
-        <h2 id="available-categories-title">Categorie</h2>
+        <h2 id="available-categories-title">{{ i18n.t('Categorie') }}</h2>
 
         <div class="category-tags">
           @for (tag of tags(); track tag.id; let i = $index) {
@@ -44,7 +46,7 @@
               class="category-tag-link"
               [routerLink]="['/regioni/regione-dettaglio/regione-tags']"
               [queryParams]="{ regionId: selectedRegionId(), tagId: tag.id }"
-              [attr.aria-label]="'Apri la categoria ' + tag.name"
+              [attr.aria-label]="i18n.t('Apri la categoria {category}', { category: tag.name })"
             >
               <p-tag
                 [value]="tag.name + ' ' + getCountForTag(tag.id)"
@@ -62,7 +64,7 @@
       <p-message
         severity="info"
         [closable]="false"
-        text="Non ci sono ancora luoghi pubblicati per questa regione."
+        [text]="i18n.t('Non ci sono ancora luoghi pubblicati per questa regione.')"
       />
     } @else {
       <div class="category-sections">
@@ -75,12 +77,12 @@
                   <h2 [id]="'category-' + tag.id">{{ tag.name }}</h2>
                   <span>
                     {{ getCountForTag(tag.id) }}
-                    {{ getCountForTag(tag.id) === 1 ? 'luogo' : 'luoghi' }}
+                    {{ i18n.t(getCountForTag(tag.id) === 1 ? 'luogo' : 'luoghi') }}
                   </span>
                 </div>
 
                 <p-button
-                  label="Vedi tutti"
+                  [label]="i18n.t('Vedi tutti')"
                   icon="ph ph-arrow-right"
                   iconPos="right"
                   [text]="true"
@@ -105,10 +107,10 @@
     }
   } @else {
     <div class="region-detail-error">
-      <p-message severity="error" [closable]="false" text="Regione non trovata." />
+      <p-message severity="error" [closable]="false" [text]="i18n.t('Regione non trovata.')" />
       <a pButton routerLink="/regioni">
         <i pButtonIcon class="ph ph-arrow-left" aria-hidden="true"></i>
-        <span pButtonLabel>Torna alle regioni</span>
+        <span pButtonLabel>{{ i18n.t('Torna alle regioni') }}</span>
       </a>
     </div>
   }

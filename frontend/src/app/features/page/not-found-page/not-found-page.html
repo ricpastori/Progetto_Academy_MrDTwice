@@ -5,30 +5,35 @@
     </div>
 
     <div class="mrd-not-found__content">
-      <p class="mrd-not-found__http-message">Pagina non trovata</p>
+      <p class="mrd-not-found__http-message">{{ i18n.t('Pagina non trovata') }}</p>
 
-      <h1 class="mrd-not-found__title">La destinazione che stai cercando non esiste</h1>
+      <h1 class="mrd-not-found__title">
+        {{ i18n.t('La destinazione che stai cercando non esiste') }}
+      </h1>
 
       <p class="mrd-not-found__description">
-        Mr D Twice è volato fin qui e non ha trovato altro che cielo aperto. La pagina che stai
-        cercando potrebbe essere stata spostata, rimossa o non essere mai stata pubblicata.
+        {{
+          i18n.t(
+            'Mr D Twice è volato fin qui e non ha trovato altro che cielo aperto. La pagina che stai cercando potrebbe essere stata spostata, rimossa o non essere mai stata pubblicata.'
+          )
+        }}
       </p>
 
       <p-divider styleClass="mrd-not-found__divider" align="center">
         <img class="not-found__logo-img" src="/images/origin/logo.svg" aria-hidden="true" alt="" />
       </p-divider>
 
-      <p class="mrd-not-found__question">Dove ti piacerebbe andare?</p>
+      <p class="mrd-not-found__question">{{ i18n.t('Dove ti piacerebbe andare?') }}</p>
 
       <div class="mrd-not-found__actions">
         <a pButton routerLink="/" size="large">
           <i pButtonIcon class="ph ph-house" aria-hidden="true"></i>
-          <span pButtonLabel>Torna alla home</span>
+          <span pButtonLabel>{{ i18n.t('Torna alla home') }}</span>
         </a>
 
         <a pButton routerLink="/regioni" severity="secondary" [outlined]="true" size="large">
           <i pButtonIcon class="ph ph-map-pin" aria-hidden="true"></i>
-          <span pButtonLabel>Esplora le regioni</span>
+          <span pButtonLabel>{{ i18n.t('Esplora le regioni') }}</span>
         </a>
       </div>
     </div>

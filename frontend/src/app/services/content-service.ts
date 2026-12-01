@@ -1,6 +1,8 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, throwError } from 'rxjs';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { catchError, of, switchMap } from 'rxjs';
+import { LanguageService } from './language-service';
 
 export interface Content {
   id: string;
@@ -8,6 +10,7 @@ export interface Content {
   tag_id: string;
   sub_tag_id: string;
   city: string;
+  city_key?: string;
   place: string;
   image_url: string;
   description: string;
@@ -16,100 +19,60 @@ export interface Content {
   created_at: string;
 }
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class ContentService {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
+  private readonly i18n = inject(LanguageService);
+  private readonly languageChanges = toObservable(this.i18n.language);
+  private readonly apiUrl = 'http://localhost:8080/api/content';
 
-  private apiUrl = 'http://localhost:8080/api/content';
+  // switchMap annulla la risposta della lingua precedente, anche con cambi rapidi.
+  // Il recupero degli errori resta interno: un cambio lingua successivo può riprovare.
+  private watch<T>(path: string, fallback: T, params = new HttpParams()) {
+    return this.languageChanges.pipe(
+      switchMap((language) =>
+        this.http
+          .get<T>(`${this.apiUrl}${path}`, {
+            params: params.set('lang', language),
+          })
+          .pipe(catchError(() => of(fallback))),
+      ),
+    );
+  }
 
   getContent() {
-    return this.http.get<Content[]>(this.apiUrl).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore recupero content'));
-      }),
-    );
+    return this.watch<Content[]>('', []);
   }
-
   getContentById(id: string) {
-    return this.http.get<Content>(`${this.apiUrl}/${id}`).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore recupero content'));
-      }),
-    );
+    return this.watch<Content | null>(`/${encodeURIComponent(id)}`, null);
   }
-
   getContentByRegion(regionId: string) {
-    const params = new HttpParams().set('regionId', regionId);
-
-    return this.http.get<Content[]>(this.apiUrl, { params }).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore recupero content'));
-      }),
-    );
+    return this.watch<Content[]>('', [], new HttpParams().set('regionId', regionId));
   }
-
   getContentByRegionAndTag(regionId: string, tagId: string) {
-    const params = new HttpParams().set('regionId', regionId).set('tagId', tagId);
-
-    return this.http.get<Content[]>(this.apiUrl, { params }).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore recupero content'));
-      }),
+    return this.watch<Content[]>(
+      '',
+      [],
+      new HttpParams().set('regionId', regionId).set('tagId', tagId),
     );
   }
-
   getLatestContentByRegion() {
-    return this.http.get<Content[]>(`${this.apiUrl}/latest-by-region`).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore recupero content'));
-      }),
-    );
+    return this.watch<Content[]>('/latest-by-region', []);
   }
-
   getMostLikedContentByRegion() {
-    return this.http.get<Content[]>(`${this.apiUrl}/top-liked-by-region`).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore recupero content'));
-      }),
-    );
+    return this.watch<Content[]>('/top-liked-by-region', []);
   }
-
   addLike(id: string) {
-    const params = new HttpParams().set('id', id);
-
-    return this.http.post<Content>(`${this.apiUrl}/like`, {}, { params }).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore aggiunta like'));
-      }),
-    );
+    const params = new HttpParams().set('id', id).set('lang', this.i18n.language());
+    return this.http.post<Content>(`${this.apiUrl}/like`, {}, { params });
   }
-
   addDislike(id: string) {
-    const params = new HttpParams().set('id', id);
-
-    return this.http.post<Content>(`${this.apiUrl}/dislike`, {}, { params }).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore aggiunta dislike'));
-      }),
-    );
+    const params = new HttpParams().set('id', id).set('lang', this.i18n.language());
+    return this.http.post<Content>(`${this.apiUrl}/dislike`, {}, { params });
   }
-
   createContent(payload: Partial<Content>) {
-    return this.http.post<Content>(this.apiUrl, payload).pipe(
-      catchError((err) => {
-        console.error(err);
-        return throwError(() => new Error('Errore nella creazione del content'));
-      }),
-    );
+    return this.http.post<Content>(this.apiUrl, payload, {
+      params: { lang: this.i18n.language() },
+    });
   }
 }

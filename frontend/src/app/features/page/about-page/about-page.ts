@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { LanguageService } from '../../../services/language-service';
+import { inject, Component } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
 import { TooltipModule } from 'primeng/tooltip';
@@ -34,6 +35,7 @@ interface TeamMember {
   styleUrl: './about-page.css',
 })
 export class AboutPage {
+  protected readonly i18n = inject(LanguageService);
   // Dati statici della pagina: il template resta pulito e il contenuto si aggiorna da qui.
   protected readonly stats: readonly AboutStat[] = [
     { iconClass: 'ph ph-map-pin', value: '10,000+', label: 'Luoghi recensiti' },

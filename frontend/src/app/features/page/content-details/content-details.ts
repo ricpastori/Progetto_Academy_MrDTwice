@@ -1,7 +1,9 @@
+import { Subscription } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LanguageService } from '../../../services/language-service';
 import { NgClass } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Title } from '@angular/platform-browser';
 
 import { MenuItem } from 'primeng/api';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
@@ -36,6 +38,9 @@ import { DetailsCover } from '../../component/details-cover/details-cover';
   styleUrl: './content-details.css',
 })
 export class ContentDetails implements OnInit {
+  protected readonly i18n = inject(LanguageService);
+  private contentSubscription?: Subscription;
+  private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
 
   private readonly contentService = inject(ContentService);
@@ -45,8 +50,6 @@ export class ContentDetails implements OnInit {
   private readonly tagService = inject(TagService);
 
   private readonly subTagService = inject(SubTagService);
-
-  private readonly documentTitle = inject(Title);
 
   protected readonly content = signal<Content | null>(null);
 
@@ -58,7 +61,10 @@ export class ContentDetails implements OnInit {
 
   protected readonly errorMessage = signal('');
 
-  protected readonly breadcrumbItems = signal<MenuItem[]>([]);
+  protected readonly breadcrumbItems = computed<MenuItem[]>(() => {
+    const content = this.content();
+    return content ? this.buildBreadcrumb(content) : [];
+  });
 
   likes = signal(0);
 
@@ -69,6 +75,7 @@ export class ContentDetails implements OnInit {
   dislikeAnimation = signal(false);
 
   reactionAnnouncement = signal('');
+  reactionCount = signal(0);
 
   ngOnInit(): void {
     this.regionService.getRegions();
@@ -87,12 +94,13 @@ export class ContentDetails implements OnInit {
       this.tagId.set(state.tagId);
     }
 
-    this.route.queryParamMap.subscribe((params) => {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       this.loadContent(params.get('id'));
     });
   }
 
   private loadContent(contentId: string | null): void {
+    this.contentSubscription?.unsubscribe();
     this.content.set(null);
 
     this.errorMessage.set('');
@@ -107,32 +115,40 @@ export class ContentDetails implements OnInit {
 
     this.isLoading.set(true);
 
-    this.contentService.getContentById(contentId).subscribe({
-      next: (content) => this.setContent(content),
+    this.contentSubscription = this.contentService
+      .getContentById(contentId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (content) => {
+          if (content) this.setContent(content);
+          else {
+            this.content.set(null);
+            this.isLoading.set(false);
+            this.errorMessage.set('Contenuto non trovato.');
+          }
+        },
 
-      error: () => {
-        this.isLoading.set(false);
+        error: () => {
+          this.isLoading.set(false);
 
-        this.errorMessage.set('Contenuto non trovato.');
-      },
-    });
+          this.errorMessage.set('Contenuto non trovato.');
+        },
+      });
   }
 
   private setContent(content: Content): void {
     this.content.set(content);
 
-    this.documentTitle.setTitle(`${content.place} | Mr D Twice`);
+    this.i18n.setPageTitle(`${content.place} | Mr D Twice`);
 
     this.likes.set(content.likes ?? 0);
 
     this.dislikes.set(content.dislikes ?? 0);
 
-    this.setBreadcrumb(content);
-
     this.isLoading.set(false);
   }
 
-  private setBreadcrumb(content: Content): void {
+  private buildBreadcrumb(content: Content): MenuItem[] {
     const items: MenuItem[] = [];
 
     const regionId = this.regionId();
@@ -145,7 +161,7 @@ export class ContentDetails implements OnInit {
         .find((item) => String(item.id) === String(regionId));
 
       items.push({
-        label: 'Italia',
+        label: this.i18n.t('Italia'),
 
         routerLink: '/regioni',
       });
@@ -181,7 +197,7 @@ export class ContentDetails implements OnInit {
       }
     } else {
       items.push({
-        label: 'Italia',
+        label: this.i18n.t('Italia'),
 
         routerLink: '/regioni',
       });
@@ -191,7 +207,7 @@ export class ContentDetails implements OnInit {
       label: content.place,
     });
 
-    this.breadcrumbItems.set(items);
+    return items;
   }
 
   protected formatDate(value: string | null | undefined): string {
@@ -201,7 +217,7 @@ export class ContentDetails implements OnInit {
 
     if (Number.isNaN(date.getTime())) return '';
 
-    return date.toLocaleDateString('it-IT', {
+    return date.toLocaleDateString(this.i18n.locale(), {
       day: '2-digit',
 
       month: '2-digit',
@@ -226,7 +242,7 @@ export class ContentDetails implements OnInit {
 
         .tags()
 
-        .find((tag) => tag.id === content.tag_id)?.name ?? 'Non disponibile'
+        .find((tag) => tag.id === content.tag_id)?.name ?? this.i18n.t('Non disponibile')
     );
   }
 
@@ -236,18 +252,12 @@ export class ContentDetails implements OnInit {
 
         .subTags()
 
-        .find((subTag) => subTag.id === content.sub_tag_id)?.name ?? 'Categoria'
+        .find((subTag) => subTag.id === content.sub_tag_id)?.name ?? this.i18n.t('Categoria')
     );
   }
 
   protected coverImage(content: Content): string {
-    const image = this.regionService
-
-      .regions()
-
-      .find((region) => region.id === content.region_id)?.image;
-
-    return content.image_url?.trim() || image || 'placeholders/region_placeholder.svg';
+    return content.image_url?.trim() || '/images/origin/placeholders/region_placeholder.svg';
   }
 
   protected locationLabel(content: Content): string {
@@ -269,14 +279,11 @@ export class ContentDetails implements OnInit {
     this.contentService.addLike(this.content()!.id).subscribe({
       next: (updated) => {
         this.likes.set(updated.likes);
-        this.reactionAnnouncement.set(
-          `Mi piace aggiunto a ${this.content()!.place}. Totale mi piace: ${updated.likes}.`,
-        );
+        this.reactionCount.set(updated.likes);
+        this.reactionAnnouncement.set('Mi piace aggiunto a {place}. Totale mi piace: {count}.');
       },
       error: () => {
-        this.reactionAnnouncement.set(
-          `Non è stato possibile aggiungere il mi piace a ${this.content()!.place}.`,
-        );
+        this.reactionAnnouncement.set('Non è stato possibile aggiungere il mi piace a {place}.');
       },
     });
   }
@@ -292,13 +299,14 @@ export class ContentDetails implements OnInit {
     this.contentService.addDislike(this.content()!.id).subscribe({
       next: (updated) => {
         this.dislikes.set(updated.dislikes);
+        this.reactionCount.set(updated.dislikes);
         this.reactionAnnouncement.set(
-          `Non mi piace aggiunto a ${this.content()!.place}. Totale non mi piace: ${updated.dislikes}.`,
+          'Non mi piace aggiunto a {place}. Totale non mi piace: {count}.',
         );
       },
       error: () => {
         this.reactionAnnouncement.set(
-          `Non è stato possibile aggiungere il non mi piace a ${this.content()!.place}.`,
+          'Non è stato possibile aggiungere il non mi piace a {place}.',
         );
       },
     });

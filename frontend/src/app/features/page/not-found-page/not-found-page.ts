@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { LanguageService } from '../../../services/language-service';
+import { inject, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { DividerModule } from 'primeng/divider';
@@ -9,4 +10,6 @@ import { DividerModule } from 'primeng/divider';
   templateUrl: './not-found-page.html',
   styleUrl: './not-found-page.css',
 })
-export class NotFoundPage {}
+export class NotFoundPage {
+  protected readonly i18n = inject(LanguageService);
+}

@@ -27,7 +27,14 @@ npm start
 
 `npm start` ottimizza le immagini mancanti e avvia il server Angular. L'app e'
 disponibile normalmente su `http://localhost:4200/` e si ricarica quando cambia
-un file sorgente.
+un file sorgente. Se la porta 4200 è occupata da un altro progetto, usa:
+
+```bash
+npm start -- --port 4201
+```
+
+Le immagini già aggiornate vengono controllate tramite le date dei file, senza
+caricare il convertitore o decodificare gli originali a ogni avvio.
 
 Angular CLI globale non e' richiesta: gli script npm usano la CLI installata nel
 progetto.

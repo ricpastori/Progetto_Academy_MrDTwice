@@ -1,5 +1,6 @@
+import { LanguageService } from '../../../services/language-service';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, input, linkedSignal } from '@angular/core';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { TagModule } from 'primeng/tag';
@@ -26,6 +27,7 @@ let regionCardInstanceId = 0;
   styleUrl: './card-region.css',
 })
 export class CardRegion {
+  protected readonly i18n = inject(LanguageService);
   // Input ricevuti dalla pagina: possono essere null/parziali perché arrivano da API o stato asincrono.
   readonly region = input<Partial<Region> | null>();
   readonly city = input<string | null>('');
@@ -41,11 +43,11 @@ export class CardRegion {
   protected readonly card = computed(() => {
     const region = this.region();
     const regionName = region?.name?.trim();
-    const localImage = this.getLocalImageSrc(regionName);
+    const localImage = this.getLocalImageSrc(region?.canonical_name ?? regionName);
 
     return {
-      name: regionName || REGION_PLACEHOLDER.name,
-      description: region?.description?.trim() || REGION_PLACEHOLDER.description,
+      name: regionName || this.i18n.t(REGION_PLACEHOLDER.name),
+      description: region?.description?.trim() || this.i18n.t(REGION_PLACEHOLDER.description),
       image: region?.image?.trim() || localImage || REGION_PLACEHOLDER.image,
       localImage,
     };
@@ -64,7 +66,7 @@ export class CardRegion {
     const count = Number(this.placesCount() ?? 0);
     const safeCount = Number.isFinite(count) ? Math.max(0, Math.trunc(count)) : 0;
 
-    return `${safeCount} ${safeCount === 1 ? 'luogo' : 'luoghi'}`;
+    return `${safeCount} ${this.i18n.t(safeCount === 1 ? 'luogo' : 'luoghi')}`;
   });
 
   protected useFallbackImage(): void {

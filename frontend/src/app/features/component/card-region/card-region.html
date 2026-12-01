@@ -4,7 +4,7 @@
     [routerLink]="['/regioni/regione-dettaglio']"
     [queryParams]="{ regionId: regionId() }"
     [attr.aria-labelledby]="titleId"
-    [pTooltip]="'Apri ' + card().name"
+    [pTooltip]="i18n.t('Apri {place}', { place: card().name })"
     tooltipPosition="top"
   >
     <ng-container [ngTemplateOutlet]="regionCard" />

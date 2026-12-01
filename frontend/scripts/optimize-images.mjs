@@ -4,8 +4,6 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { ImageConverter } from 'wasm-image-optimization';
-
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(dirname, '..');
 const imageRoot = path.join(projectRoot, 'public', 'images');
@@ -33,7 +31,7 @@ async function main() {
 
   await fs.mkdir(outputRoot, { recursive: true });
 
-  const converter = await ImageConverter.create();
+  let converter;
   let generatedCount = 0;
   let skippedCount = 0;
 
@@ -41,6 +39,27 @@ async function main() {
     // Il percorso relativo mantiene la stessa struttura di "origin" dentro "generated".
     // Es: "origin/about/hero.jpg" diventa "generated/about/hero-1024w.webp".
     const sourceRelative = toPosix(path.relative(originRoot, sourcePath));
+    const sourceStats = await fs.stat(sourcePath);
+    const pendingWidths = [];
+
+    // Controlla le date prima di caricare il convertitore e decodificare gli originali.
+    // Un normale npm start non deve rielaborare immagini già aggiornate.
+    for (const width of widths) {
+      const outputPath = path.join(imageRoot, getOutputRelativePath(sourceRelative, width));
+      if (force || (await shouldRegenerate(sourceStats, outputPath))) {
+        pendingWidths.push(width);
+      } else {
+        skippedCount += 1;
+      }
+    }
+
+    if (!pendingWidths.length) continue;
+
+    if (!converter) {
+      const { ImageConverter } = await import('wasm-image-optimization');
+      converter = await ImageConverter.create();
+    }
+
     const image = await fs.readFile(sourcePath);
     // Passaggio solo metadati: ci serve il rapporto originale prima di scrivere ogni variante.
     const probe = await converter.optimizeImage({ image, format: 'none' });
@@ -53,18 +72,10 @@ async function main() {
       continue;
     }
 
-    const sourceStats = await fs.stat(sourcePath);
-
-    for (const width of widths) {
+    for (const width of pendingWidths) {
       // Creiamo sempre le stesse larghezze: il componente può costruire il srcset senza manifest.
       const outputRelative = getOutputRelativePath(sourceRelative, width);
       const outputPath = path.join(imageRoot, outputRelative);
-
-      // Le esecuzioni normali aggiornano solo varianti vecchie; --force ricrea tutta la cartella.
-      if (!force && !(await shouldRegenerate(sourceStats, outputPath))) {
-        skippedCount += 1;
-        continue;
-      }
 
       const height = Math.round((originalHeight / originalWidth) * width);
       // L'altezza deriva dal rapporto originale, quindi "fill" non distorce l'immagine.

@@ -1,4 +1,6 @@
-import { ChangeDetectorRef, Component, computed, inject, OnInit } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LanguageService } from '../../../services/language-service';
+import { ChangeDetectorRef, Component, DestroyRef, computed, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 
@@ -20,6 +22,8 @@ import { TagService } from '../../../services/tag-service';
   styleUrl: './home-page.css',
 })
 export class HomePage implements OnInit {
+  protected readonly i18n = inject(LanguageService);
+  private readonly destroyRef = inject(DestroyRef);
   protected readonly regionService = inject(RegionService);
 
   protected readonly contentService = inject(ContentService);
@@ -40,7 +44,9 @@ export class HomePage implements OnInit {
         const countDifference =
           this.getPlacesCount(secondRegion) - this.getPlacesCount(firstRegion);
 
-        return countDifference || firstRegion.name.localeCompare(secondRegion.name, 'it');
+        return (
+          countDifference || firstRegion.name.localeCompare(secondRegion.name, this.i18n.locale())
+        );
       })
       .slice(0, 6),
   );
@@ -64,6 +70,7 @@ export class HomePage implements OnInit {
 
     this.contentService
       .getLatestContentByRegion()
+      .pipe(takeUntilDestroyed(this.destroyRef))
 
       .subscribe({
         next: (data: Content[]) => {
@@ -79,6 +86,7 @@ export class HomePage implements OnInit {
 
     this.contentService
       .getMostLikedContentByRegion()
+      .pipe(takeUntilDestroyed(this.destroyRef))
 
       .subscribe({
         next: (data: Content[]) => {
@@ -114,7 +122,7 @@ export class HomePage implements OnInit {
         .find((subTag) => String(subTag.id) === String(content.sub_tag_id)) ?? {
         id: '',
         tag_id: '',
-        name: 'Categoria',
+        name: this.i18n.t('Categoria'),
       }
     );
   }

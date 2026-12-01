@@ -109,7 +109,46 @@
 
 /* ── CTA — aspetto e spaziatura interna sono gestiti da PrimeNG ─────────────── */
 .mrd-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin-left: auto;
+}
+
+.mrd-navbar__language-switch {
+  --p-togglebutton-sm-font-size: var(--p-button-sm-font-size);
+  --p-togglebutton-sm-padding: 0.125rem;
+  --p-togglebutton-content-sm-padding: calc(var(--p-button-sm-padding-y) - 0.125rem) 0.25rem;
+  --p-togglebutton-checked-background: var(--p-primary-50);
+  --p-togglebutton-checked-border-color: var(--p-primary-200);
+  --p-togglebutton-checked-color: var(--p-primary-700);
+  --p-togglebutton-checked-hover-background: var(--p-primary-100);
+  --p-togglebutton-content-checked-background: var(--p-primary-50);
+  --p-togglebutton-content-checked-shadow: none;
+  flex-shrink: 0;
+}
+
+.mrd-navbar__language-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.mrd-navbar__language-flag {
+  display: block;
+  width: 1rem;
+  height: 0.6875rem;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-surface-950) 10%, transparent);
+}
+
+.mrd-navbar__mobile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
 }
 
 /* ── Hamburger (mobile) ──────────────────────────────────────────────────────── */
@@ -175,27 +214,6 @@
     border-radius: 0.25rem;
     outline: 3px solid var(--p-primary-color);
     outline-offset: 2px;
-  }
-}
-
-.mrd-navbar__mobile-cta {
-  display: inline-block;
-  margin-top: 0.75rem;
-  padding: 0.5rem 1.25rem;
-  background: var(--p-primary-color);
-  color: var(--p-primary-contrast-color);
-  border-radius: var(--p-border-radius-md, 8px);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  align-self: flex-start;
-  transition: background 180ms ease;
-
-  &:hover {
-    background: var(--p-primary-hover-color);
   }
 }
 

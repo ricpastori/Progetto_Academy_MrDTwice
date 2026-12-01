@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { LanguageService } from '../../../services/language-service';
+import { inject, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -8,5 +9,6 @@ import { RouterLink } from '@angular/router';
   styleUrl: './footer-component.css',
 })
 export class FooterComponent {
+  protected readonly i18n = inject(LanguageService);
   currentYear = new Date().getFullYear();
 }

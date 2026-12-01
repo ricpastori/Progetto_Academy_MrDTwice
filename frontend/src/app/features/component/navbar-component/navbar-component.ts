@@ -1,6 +1,10 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { LanguageService } from '../../../services/language-service';
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { SelectButtonModule } from 'primeng/selectbutton';
 import { ButtonModule } from 'primeng/button';
 import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { TooltipModule } from 'primeng/tooltip';
@@ -13,22 +17,32 @@ import { AddPlaceFormComponent } from '../add-place-form/add-place-form';
   template: `
     <i
       class="p-button-icon ph ph-x"
-      pTooltip="Chiudi"
+      [pTooltip]="i18n.t('Chiudi')"
       tooltipPosition="left"
       aria-hidden="true"
     ></i>
   `,
 })
-class AddPlaceDialogCloseIcon {}
+class AddPlaceDialogCloseIcon {
+  protected readonly i18n = inject(LanguageService);
+}
 
 @Component({
   selector: 'app-navbar-component',
-  imports: [RouterLink, ButtonModule, TooltipModule],
+  imports: [
+    RouterLink,
+    ButtonModule,
+    TooltipModule,
+    FormsModule,
+    SelectButtonModule,
+    NgTemplateOutlet,
+  ],
   providers: [DialogService],
   templateUrl: './navbar-component.html',
   styleUrl: './navbar-component.css',
 })
 export class NavbarComponent {
+  protected readonly i18n = inject(LanguageService);
   private dialogService = inject(DialogService);
   private router = inject(Router);
   private ref: DynamicDialogRef | null | undefined = undefined;
@@ -40,6 +54,11 @@ export class NavbarComponent {
   ] as const;
 
   protected readonly activeRoute = signal(this.getActiveRoute(this.router.url));
+
+  protected readonly languageOptions = [
+    { label: 'IT', value: 'it', flag: '/images/origin/flags/it.svg' },
+    { label: 'EN', value: 'en', flag: '/images/origin/flags/en.svg' },
+  ];
 
   menuOpen = false;
 
@@ -61,7 +80,7 @@ export class NavbarComponent {
 
   apriModaleNuovoLuogo(): void {
     this.ref = this.dialogService.open(AddPlaceFormComponent, {
-      header: 'Aggiungi un Luogo',
+      header: this.i18n.t('Aggiungi un Luogo'),
       width: '45rem',
       modal: true,
       closable: true,
@@ -72,7 +91,7 @@ export class NavbarComponent {
       autoZIndex: true,
       baseZIndex: 2000,
       maskStyleClass: 'add-place-dialog-mask',
-      closeAriaLabel: 'Chiudi',
+      closeAriaLabel: this.i18n.t('Chiudi'),
       templates: { closeicon: AddPlaceDialogCloseIcon },
       contentStyle: { overflow: 'auto' },
       breakpoints: {

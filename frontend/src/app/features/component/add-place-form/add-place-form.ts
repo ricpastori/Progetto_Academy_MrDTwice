@@ -1,3 +1,4 @@
+import { LanguageService } from '../../../services/language-service';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -56,6 +57,7 @@ type SubmissionState = 'form' | 'submitting' | 'success' | 'error';
   styleUrls: ['./add-place-form.css'],
 })
 export class AddPlaceFormComponent implements OnInit, OnDestroy {
+  protected readonly i18n = inject(LanguageService);
   private fb = inject(FormBuilder);
   private contentService = inject(ContentService);
   private imageUploadService = inject(ImageUploadService);
@@ -207,7 +209,9 @@ export class AddPlaceFormComponent implements OnInit, OnDestroy {
     if (this.isSubmitting()) return;
 
     if (this.placeForm.invalid || !this.selectedFile()) {
-      alert("La preghiamo di compilare tutti i campi obbligatori e inserire un'immagine.");
+      alert(
+        this.i18n.t("La preghiamo di compilare tutti i campi obbligatori e inserire un'immagine."),
+      );
       return;
     }
 

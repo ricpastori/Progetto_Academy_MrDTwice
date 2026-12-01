@@ -10,6 +10,7 @@ import { RegionService } from '../../../services/region-service';
 import { SubTagService } from '../../../services/sub-tag-service';
 import { TagService } from '../../../services/tag-service';
 import { AddPlaceFormComponent } from './add-place-form';
+import { LanguageService, LANGUAGE_STORAGE_KEY } from '../../../services/language-service';
 
 describe('AddPlaceForm', () => {
   let component: AddPlaceFormComponent;
@@ -42,6 +43,7 @@ describe('AddPlaceForm', () => {
   };
 
   beforeEach(async () => {
+    localStorage.removeItem(LANGUAGE_STORAGE_KEY);
     contentService.createContent.mockClear();
     uploadImage.mockClear();
     uploadImage.mockResolvedValue(createdContent.image_url);
@@ -72,10 +74,30 @@ describe('AddPlaceForm', () => {
 
   afterEach(() => {
     vi.useRealTimers();
+    localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+    document.documentElement.lang = 'it';
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('translates the form while preserving entered values, selected IDs and the image', async () => {
+    fillValidForm();
+    const values = component.placeForm.getRawValue();
+    const file = component.selectedFile();
+
+    TestBed.inject(LanguageService).setLanguage('en');
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+
+    expect(element.querySelector('label[for="placeId"]')?.textContent).toContain('Title');
+    expect(element.querySelector('label[for="cityId"]')?.textContent).toContain('City');
+    expect(element.querySelector<HTMLInputElement>('#placeId')?.placeholder).toBe(
+      'e.g. Trevi Fountain',
+    );
+    expect(component.placeForm.getRawValue()).toEqual(values);
+    expect(component.selectedFile()).toBe(file);
   });
 
   it('shows success and navigates only after the user requests it', async () => {

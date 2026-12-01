@@ -7,14 +7,18 @@
         <span class="footer__brand-name">Mr D Twice</span>
       </a>
       <p class="footer__tagline">
-        La guida della community per scoprire, valutare e condividere i luoghi più belli d'Italia.
+        {{
+          i18n.t(
+            "La guida della community per scoprire, valutare e condividere i luoghi più belli d'Italia."
+          )
+        }}
       </p>
     </div>
 
     <!-- Esplora col -->
     <div class="footer__col">
-      <h3 class="footer__col-title">Esplora</h3>
-      <nav aria-label="Footer – Esplora">
+      <h3 class="footer__col-title">{{ i18n.t('Esplora') }}</h3>
+      <nav [attr.aria-label]="i18n.t('Footer – Esplora')">
         <ul class="footer__links">
           <li>
             <a routerLink="/" class="footer__link">
@@ -25,13 +29,13 @@
           <li>
             <a routerLink="/regioni" class="footer__link">
               <i class="ph ph-map-pin" aria-hidden="true"></i>
-              Regioni
+              {{ i18n.t('Regioni') }}
             </a>
           </li>
           <li>
             <a routerLink="/chi-siamo" class="footer__link">
               <i class="ph ph-info" aria-hidden="true"></i>
-              Chi siamo
+              {{ i18n.t('Chi siamo') }}
             </a>
           </li>
         </ul>
@@ -40,7 +44,7 @@
 
     <!-- Contatti col -->
     <div class="footer__col">
-      <h3 class="footer__col-title">Contatti</h3>
+      <h3 class="footer__col-title">{{ i18n.t('Contatti') }}</h3>
       <ul class="footer__links">
         <li>
           <a href="mailto:hello@mrdtwice.it" class="footer__link">
@@ -51,8 +55,11 @@
       </ul>
       <hr />
       <p class="footer__cta-text">
-        Hai trovato un posto bellissimo? Condividilo con la community e aiuta altri viaggiatori a
-        scoprire l'Italia.
+        {{
+          i18n.t(
+            "Hai trovato un posto bellissimo? Condividilo con la community e aiuta altri viaggiatori a scoprire l'Italia."
+          )
+        }}
       </p>
     </div>
   </div>
@@ -60,10 +67,10 @@
   <!-- Bottom bar -->
   <div class="footer__bottom">
     <div class="footer__bottom-inner">
-      <span>© {{ currentYear }} Mr D Twice. Tutti i diritti riservati.</span>
+      <span>© {{ currentYear }} Mr D Twice. {{ i18n.t('Tutti i diritti riservati.') }}</span>
       <nav class="footer__legal" aria-label="Legal">
         <a routerLink="/privacy" class="footer__legal-link">Privacy</a>
-        <a routerLink="/termini" class="footer__legal-link">Termini</a>
+        <a routerLink="/termini" class="footer__legal-link">{{ i18n.t('Termini') }}</a>
         <a routerLink="/cookie" class="footer__legal-link">Cookie</a>
       </nav>
     </div>

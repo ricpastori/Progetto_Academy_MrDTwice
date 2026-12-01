@@ -1,49 +1,23 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
-import { catchError, throwError } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { localizedCollection } from './localized-collection';
+
 export interface SubTag {
   id: string;
   tag_id: string;
   name: string;
 }
-@Injectable({
-  providedIn: 'root',
-})
+
+@Injectable({ providedIn: 'root' })
 export class SubTagService {
-  private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/api/sub-tag';
-
-  private readonly _subTags = signal<SubTag[]>([]);
-  readonly subTags = this._subTags.asReadonly();
-
-  private loading = false;
-  private loaded = false;
+  private readonly collection = localizedCollection<SubTag>(
+    'http://localhost:8080/api/sub-tag',
+    'Errore nel recupero delle categorie',
+  );
+  readonly subTags = this.collection.items;
+  readonly loading = this.collection.loading;
+  readonly error = this.collection.error;
 
   getSubTags() {
-    if (this.loaded || this.loading) return;
-
-    this.loading = true;
-
-    this.http
-      .get<SubTag[]>(this.apiUrl)
-      .pipe(
-        catchError((err) => {
-          console.error('Errore recupero sub tag', err);
-
-          return throwError(() => new Error('Errore nel recupero delle sottocategorie'));
-        }),
-      )
-      .subscribe({
-        next: (data) => {
-          this._subTags.set(data);
-          this.loaded = true;
-          this.loading = false;
-        },
-
-        error: (err) => {
-          console.error(err);
-          this.loading = false;
-        },
-      });
+    this.collection.load();
   }
 }

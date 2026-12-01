@@ -1,6 +1,8 @@
-import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LanguageService } from '../../../services/language-service';
+import { Component, DestroyRef, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { Title } from '@angular/platform-browser';
 
 import { MenuItem } from 'primeng/api';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
@@ -34,6 +36,9 @@ import { DetailsCover } from '../../component/details-cover/details-cover';
   styleUrls: ['./region-detail-page.css'],
 })
 export class RegionDetailPage implements OnInit {
+  protected readonly i18n = inject(LanguageService);
+  private contentSubscription?: Subscription;
+  private readonly destroyRef = inject(DestroyRef);
   private route = inject(ActivatedRoute);
 
   private router = inject(Router);
@@ -45,8 +50,6 @@ export class RegionDetailPage implements OnInit {
   private contentService = inject(ContentService);
 
   private subTagService = inject(SubTagService);
-
-  private documentTitle = inject(Title);
 
   tags = this.tagService.tags;
 
@@ -61,8 +64,8 @@ export class RegionDetailPage implements OnInit {
   isLoading = signal<boolean>(true);
 
   breadcrumbItems = computed<MenuItem[]>(() => [
-    { label: 'Italia', routerLink: '/regioni' },
-    { label: this.currentRegion()?.name ?? 'Regione' },
+    { label: this.i18n.t('Italia'), routerLink: '/regioni' },
+    { label: this.currentRegion()?.name ?? this.i18n.t('Regione') },
   ]);
 
   categoryIcons = ['ph ph-bank', 'ph ph-cooking-pot', 'ph ph-castle-turret', 'ph ph-tree'] as const;
@@ -103,7 +106,7 @@ export class RegionDetailPage implements OnInit {
 
       if (region) {
         this.currentRegion.set(region);
-        this.documentTitle.setTitle(`${region.name} | Mr D Twice`);
+        this.i18n.setPageTitle(`${region.name} | Mr D Twice`);
       }
     });
   }
@@ -115,7 +118,9 @@ export class RegionDetailPage implements OnInit {
 
     this.subTagService.getSubTags();
 
-    this.route.queryParamMap.subscribe((params) => {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      this.contentSubscription?.unsubscribe();
+      this.currentRegion.set(null);
       const regionId = params.get('regionId');
 
       if (!regionId) {
@@ -136,17 +141,20 @@ export class RegionDetailPage implements OnInit {
         this.currentRegion.set(region);
       }
 
-      this.contentService.getContentByRegion(regionId).subscribe((contents) => {
-        this.regionContents.set(contents);
+      this.contentSubscription = this.contentService
+        .getContentByRegion(regionId)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((contents) => {
+          this.regionContents.set(contents);
 
-        if (!this.currentRegion()) {
-          const found = this.regionService.regions().find((r) => String(r.id) === regionId);
+          if (!this.currentRegion()) {
+            const found = this.regionService.regions().find((r) => String(r.id) === regionId);
 
-          this.currentRegion.set(found ?? null);
-        }
+            this.currentRegion.set(found ?? null);
+          }
 
-        this.isLoading.set(false);
-      });
+          this.isLoading.set(false);
+        });
     });
   }
 

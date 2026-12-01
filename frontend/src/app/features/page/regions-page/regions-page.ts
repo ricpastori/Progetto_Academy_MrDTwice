@@ -1,3 +1,4 @@
+import { LanguageService } from '../../../services/language-service';
 import { Component, inject } from '@angular/core';
 import { ButtonModule } from 'primeng/button';
 import { MessageModule } from 'primeng/message';
@@ -13,6 +14,7 @@ import { CardRegion } from '../../component/card-region/card-region';
   styleUrl: './regions-page.css',
 })
 export class RegionsPage {
+  protected readonly i18n = inject(LanguageService);
   protected readonly regionService = inject(RegionService);
   protected readonly regions = this.regionService.regions;
   protected readonly skeletonCards = Array.from({ length: 20 });

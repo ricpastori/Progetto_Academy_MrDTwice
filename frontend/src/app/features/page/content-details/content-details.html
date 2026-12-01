@@ -2,7 +2,9 @@
   <div class="content-details__shell">
     @if (isLoading()) {
       <div class="content-details__skeleton" role="status" aria-live="polite" aria-busy="true">
-        <span class="visually-hidden">Caricamento del dettaglio del contenuto in corso.</span>
+        <span class="visually-hidden">{{
+          i18n.t('Caricamento del dettaglio del contenuto in corso.')
+        }}</span>
         <p-skeleton width="18rem" height="1rem" />
         <p-skeleton height="2.875rem" borderRadius="0.75rem" />
         <p-skeleton height="20rem" borderRadius="0.75rem" />
@@ -45,15 +47,19 @@
             />
           </div>
 
-          <div class="content-details__actions" role="group" aria-label="Azioni sul contenuto">
+          <div
+            class="content-details__actions"
+            role="group"
+            [attr.aria-label]="i18n.t('Azioni sul contenuto')"
+          >
             <button
               pButton
               type="button"
               class="content-details__reaction"
               severity="secondary"
               [outlined]="true"
-              [attr.aria-label]="'Mi piace. Totale: ' + likes()"
-              pTooltip="Mi piace"
+              [attr.aria-label]="i18n.t('Mi piace. Totale: {count}', { count: likes() })"
+              [pTooltip]="i18n.t('Mi piace')"
               tooltipPosition="top"
               (click)="addLike()"
             >
@@ -72,8 +78,8 @@
               class="content-details__reaction"
               severity="secondary"
               [outlined]="true"
-              [attr.aria-label]="'Non mi piace. Totale: ' + dislikes()"
-              pTooltip="Non mi piace"
+              [attr.aria-label]="i18n.t('Non mi piace. Totale: {count}', { count: dislikes() })"
+              [pTooltip]="i18n.t('Non mi piace')"
               tooltipPosition="top"
               (click)="addDislike()"
             >
@@ -87,7 +93,9 @@
             </button>
 
             <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
-              {{ reactionAnnouncement() }}
+              {{
+                i18n.t(reactionAnnouncement(), { place: contentData.place, count: reactionCount() })
+              }}
             </span>
           </div>
         </div>
@@ -95,7 +103,7 @@
 
       <p-card class="content-details__section-card">
         <section class="content-details__section" aria-labelledby="content-details-description">
-          <h2 id="content-details-description">Descrizione</h2>
+          <h2 id="content-details-description">{{ i18n.t('Descrizione') }}</h2>
 
           <div class="content-details__description" [innerHTML]="contentData.description"></div>
         </section>
@@ -103,31 +111,31 @@
 
       <p-card class="content-details__section-card">
         <section class="content-details__section" aria-labelledby="content-details-metadata">
-          <h2 id="content-details-metadata">Dettagli</h2>
+          <h2 id="content-details-metadata">{{ i18n.t('Dettagli') }}</h2>
 
           <dl class="content-details__metadata">
             <div>
-              <dt>Categoria</dt>
+              <dt>{{ i18n.t('Categoria') }}</dt>
               <dd>{{ tagName(contentData) }}</dd>
             </div>
 
             <div>
-              <dt>Sotto-categoria</dt>
+              <dt>{{ i18n.t('Sotto-categoria') }}</dt>
               <dd>{{ subTagName(contentData) }}</dd>
             </div>
 
             <div>
-              <dt>Citta'</dt>
+              <dt>{{ i18n.t("Citta'") }}</dt>
               <dd>{{ contentData.city }}</dd>
             </div>
 
             <div>
-              <dt>Regione</dt>
-              <dd>{{ regionName(contentData) || 'Non disponibile' }}</dd>
+              <dt>{{ i18n.t('Regione') }}</dt>
+              <dd>{{ regionName(contentData) || i18n.t('Non disponibile') }}</dd>
             </div>
 
             <div>
-              <dt>Pubblicato</dt>
+              <dt>{{ i18n.t('Pubblicato') }}</dt>
               <dd>
                 <time [attr.datetime]="contentData.created_at">
                   {{ formatDate(contentData.created_at) }}
@@ -144,7 +152,7 @@
         variant="outlined"
         icon="ph ph-warning"
       >
-        {{ errorMessage() }}
+        {{ i18n.t(errorMessage()) }}
       </p-message>
     }
   </div>

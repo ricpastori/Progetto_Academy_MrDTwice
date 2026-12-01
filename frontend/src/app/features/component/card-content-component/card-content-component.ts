@@ -1,3 +1,4 @@
+import { LanguageService } from '../../../services/language-service';
 import { DOCUMENT, NgClass } from '@angular/common';
 import { Component, computed, inject, input, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -15,6 +16,7 @@ import { SubTag } from '../../../services/sub-tag-service';
   styleUrl: './card-content-component.css',
 })
 export class CardContentComponent implements OnInit {
+  protected readonly i18n = inject(LanguageService);
   private contentService = inject(ContentService);
   private readonly document = inject(DOCUMENT);
 
@@ -36,6 +38,7 @@ export class CardContentComponent implements OnInit {
   dislikeAnimation = signal(false);
 
   reactionAnnouncement = signal('');
+  reactionCount = signal(0);
 
   readonly descriptionPreview = computed(() => this.toPlainText(this.content().description));
 
@@ -57,16 +60,13 @@ export class CardContentComponent implements OnInit {
     this.contentService.addLike(this.content().id).subscribe({
       next: (updated) => {
         this.likes.set(updated.likes);
+        this.reactionCount.set(updated.likes);
 
-        this.reactionAnnouncement.set(
-          `Mi piace aggiunto a ${this.content().place}. Totale mi piace: ${updated.likes}.`,
-        );
+        this.reactionAnnouncement.set('Mi piace aggiunto a {place}. Totale mi piace: {count}.');
       },
 
       error: () => {
-        this.reactionAnnouncement.set(
-          `Non è stato possibile aggiungere il mi piace a ${this.content().place}.`,
-        );
+        this.reactionAnnouncement.set('Non è stato possibile aggiungere il mi piace a {place}.');
       },
     });
   }
@@ -83,15 +83,16 @@ export class CardContentComponent implements OnInit {
     this.contentService.addDislike(this.content().id).subscribe({
       next: (updated) => {
         this.dislikes.set(updated.dislikes);
+        this.reactionCount.set(updated.dislikes);
 
         this.reactionAnnouncement.set(
-          `Non mi piace aggiunto a ${this.content().place}. Totale non mi piace: ${updated.dislikes}.`,
+          'Non mi piace aggiunto a {place}. Totale non mi piace: {count}.',
         );
       },
 
       error: () => {
         this.reactionAnnouncement.set(
-          `Non è stato possibile aggiungere il non mi piace a ${this.content().place}.`,
+          'Non è stato possibile aggiungere il non mi piace a {place}.',
         );
       },
     });
@@ -129,7 +130,7 @@ export class CardContentComponent implements OnInit {
 
     if (Number.isNaN(parsed.getTime())) return '';
 
-    return parsed.toLocaleDateString('it-IT', {
+    return parsed.toLocaleDateString(this.i18n.locale(), {
       day: '2-digit',
 
       month: '2-digit',

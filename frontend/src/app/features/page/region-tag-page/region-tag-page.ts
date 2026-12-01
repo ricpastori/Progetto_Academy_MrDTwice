@@ -1,7 +1,9 @@
-import { Component, computed, effect, inject, OnInit, signal } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { LanguageService } from '../../../services/language-service';
+import { Component, DestroyRef, computed, effect, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { Title } from '@angular/platform-browser';
 
 import { MenuItem } from 'primeng/api';
 import { BreadcrumbModule } from 'primeng/breadcrumb';
@@ -35,12 +37,14 @@ import { CardContentComponent } from '../../component/card-content-component/car
   styleUrl: './region-tag-page.css',
 })
 export class RegionTagPage implements OnInit {
+  protected readonly i18n = inject(LanguageService);
+  private contentSubscription?: Subscription;
+  private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
   private readonly contentService = inject(ContentService);
   private readonly regionService = inject(RegionService);
   private readonly subTagService = inject(SubTagService);
   private readonly tagService = inject(TagService);
-  private readonly documentTitle = inject(Title);
 
   protected readonly content = signal<Content[]>([]);
   protected readonly subTags = this.subTagService.subTags;
@@ -51,7 +55,7 @@ export class RegionTagPage implements OnInit {
   protected selectedCity = '';
   protected sortType = 'popular';
   protected readonly selectedSubTags = signal<string[]>([]);
-  protected cities: string[] = [];
+  protected cities: { label: string; value: string }[] = [];
 
   protected readonly sortOptions = [
     { label: 'Popolari', value: 'popular' },
@@ -69,7 +73,7 @@ export class RegionTagPage implements OnInit {
         .find((item) => String(item.id) === String(this.selectedTagId()));
 
       if (region && tag) {
-        this.documentTitle.setTitle(`${tag.name} in ${region.name} | Mr D Twice`);
+        this.i18n.setPageTitle(`${tag.name} in ${region.name} | Mr D Twice`);
       }
     });
   }
@@ -87,12 +91,13 @@ export class RegionTagPage implements OnInit {
     const tagId = this.selectedTagId();
     const regionName =
       this.regionService.regions().find((region) => String(region.id) === String(regionId))?.name ??
-      'Regione';
+      this.i18n.t('Regione');
     const tagName =
-      this.tagService.tags().find((tag) => String(tag.id) === String(tagId))?.name ?? 'Categoria';
+      this.tagService.tags().find((tag) => String(tag.id) === String(tagId))?.name ??
+      this.i18n.t('Categoria');
 
     return [
-      { label: 'Italia', routerLink: '/regioni' },
+      { label: this.i18n.t('Italia'), routerLink: '/regioni' },
       {
         label: regionName,
         routerLink: '/regioni/regione-dettaglio',
@@ -107,7 +112,8 @@ export class RegionTagPage implements OnInit {
     this.subTagService.getSubTags();
     this.tagService.getTags();
 
-    this.route.queryParamMap.subscribe((params) => {
+    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+      this.contentSubscription?.unsubscribe();
       const regionId = params.get('regionId');
       const tagId = params.get('tagId');
 
@@ -117,10 +123,13 @@ export class RegionTagPage implements OnInit {
       this.selectedTagId.set(tagId);
       this.selectedSubTags.set([]);
 
-      this.contentService.getContentByRegionAndTag(regionId, tagId).subscribe((data) => {
-        this.content.set(data);
-        this.loadCities(data);
-      });
+      this.contentSubscription = this.contentService
+        .getContentByRegionAndTag(regionId, tagId)
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((data) => {
+          this.content.set(data);
+          this.loadCities(data);
+        });
     });
   }
 
@@ -129,7 +138,7 @@ export class RegionTagPage implements OnInit {
       this.subTags().find((subTag) => String(subTag.id) === String(id)) ?? {
         id,
         tag_id: this.selectedTagId(),
-        name: 'Categoria',
+        name: this.i18n.t('Categoria'),
       }
     );
   }
@@ -138,12 +147,14 @@ export class RegionTagPage implements OnInit {
     let data = [...this.content()];
 
     if (this.searchText.trim()) {
-      const search = this.searchText.trim().toLocaleLowerCase('it-IT');
-      data = data.filter((item) => item.place.toLocaleLowerCase('it-IT').includes(search));
+      const search = this.searchText.trim().toLocaleLowerCase(this.i18n.locale());
+      data = data.filter((item) =>
+        item.place.toLocaleLowerCase(this.i18n.locale()).includes(search),
+      );
     }
 
-    if (this.selectedCity && this.selectedCity !== 'Tutte le città') {
-      data = data.filter((item) => item.city === this.selectedCity);
+    if (this.selectedCity) {
+      data = data.filter((item) => (item.city_key ?? item.city) === this.selectedCity);
     }
 
     if (this.selectedSubTags().length) {
@@ -173,8 +184,11 @@ export class RegionTagPage implements OnInit {
   }
 
   private loadCities(data: Content[]): void {
-    const cities = data.map((item) => item.city).filter(Boolean);
-
-    this.cities = ['Tutte le città', ...new Set(cities)];
+    const cities = new Map(
+      data.filter((item) => item.city).map((item) => [item.city_key ?? item.city, item.city]),
+    );
+    this.cities = [...cities]
+      .map(([value, label]) => ({ value, label }))
+      .sort((a, b) => a.label.localeCompare(b.label, this.i18n.locale()));
   }
 }

@@ -5,12 +5,12 @@
   [hidden]="submissionState() !== 'form'"
 >
   <div class="form-group">
-    <label for="placeId">Titolo <span class="required-asterisk">*</span></label>
+    <label for="placeId">{{ i18n.t('Titolo') }} <span class="required-asterisk">*</span></label>
     <input
       pInputText
       id="placeId"
       formControlName="place"
-      placeholder="es. Fontana di Trevi"
+      [placeholder]="i18n.t('es. Fontana di Trevi')"
       required
       [maxlength]="titleMaxLength"
       [fluid]="true"
@@ -23,9 +23,9 @@
     @if (isFieldInvalid('place')) {
       <small id="titleError" class="field-error" aria-live="polite">
         @if (placeForm.get('place')?.hasError('required')) {
-          Inserisci il titolo del luogo.
+          {{ i18n.t('Inserisci il titolo del luogo.') }}
         } @else {
-          Il titolo non può superare {{ titleMaxLength }} caratteri.
+          {{ i18n.t('Il titolo non può superare {max} caratteri.', { max: titleMaxLength }) }}
         }
       </small>
     }
@@ -33,8 +33,8 @@
 
   <div class="form-group">
     <span id="categoryLabel" class="form-label-title">
-      Categoria <span class="required-asterisk">*</span>
-      <span class="visually-hidden">(obbligatoria)</span>
+      {{ i18n.t('Categoria') }} <span class="required-asterisk">*</span>
+      <span class="visually-hidden">{{ i18n.t('(obbligatoria)') }}</span>
     </span>
 
     <div class="category-selection">
@@ -54,17 +54,17 @@
         <ng-template #item let-category>
           <span class="category-option-content">
             <span class="category-indicator" aria-hidden="true"></span>
-            @switch (category.name) {
-              @case ('Natura') {
+            @switch (category.id) {
+              @case ('3') {
                 <i class="ph ph-leaf category-icon category-icon--nature" aria-hidden="true"></i>
               }
-              @case ('Cibo') {
+              @case ('2') {
                 <i
                   class="ph ph-fork-knife category-icon category-icon--food"
                   aria-hidden="true"
                 ></i>
               }
-              @case ('Cultura') {
+              @case ('1') {
                 <i
                   class="ph ph-palette category-icon category-icon--culture"
                   aria-hidden="true"
@@ -84,14 +84,14 @@
     </div>
     @if (isFieldInvalid('tag_id')) {
       <small id="categoryError" class="field-error" aria-live="polite">
-        Seleziona una categoria.
+        {{ i18n.t('Seleziona una categoria.') }}
       </small>
     }
   </div>
 
   <div class="form-group">
     <label id="subCategoryLabel" for="subCategoryId">
-      Sotto-categoria <span class="required-asterisk">*</span>
+      {{ i18n.t('Sotto-categoria') }} <span class="required-asterisk">*</span>
     </label>
     <p-select
       inputId="subCategoryId"
@@ -107,7 +107,7 @@
         },
       }"
       [placeholder]="
-        selectedTagId() ? 'Seleziona una sotto-categoria' : 'Scegli prima una categoria'
+        i18n.t(selectedTagId() ? 'Seleziona una sotto-categoria' : 'Scegli prima una categoria')
       "
       optionLabel="name"
       optionValue="id"
@@ -118,7 +118,7 @@
     ></p-select>
     @if (isFieldInvalid('sub_tag_id')) {
       <small id="subCategoryError" class="field-error" aria-live="polite">
-        Seleziona una sotto-categoria.
+        {{ i18n.t('Seleziona una sotto-categoria.') }}
       </small>
     }
   </div>
@@ -126,7 +126,7 @@
   <div class="form-row-grid-2">
     <div class="form-group">
       <label id="regionLabel" for="regionId">
-        Regione <span class="required-asterisk">*</span>
+        {{ i18n.t('Regione') }} <span class="required-asterisk">*</span>
       </label>
       <p-select
         inputId="regionId"
@@ -141,7 +141,7 @@
             'aria-invalid': isFieldInvalid('region_id') ? 'true' : 'false',
           },
         }"
-        placeholder="Seleziona regione"
+        [placeholder]="i18n.t('Seleziona regione')"
         optionLabel="name"
         optionValue="id"
         [fluid]="true"
@@ -151,39 +151,41 @@
       ></p-select>
       @if (isFieldInvalid('region_id')) {
         <small id="regionError" class="field-error" aria-live="polite">
-          Seleziona una regione.
+          {{ i18n.t('Seleziona una regione.') }}
         </small>
       }
     </div>
 
     <div class="form-group">
-      <label for="cityId">Città <span class="required-asterisk">*</span></label>
+      <label for="cityId">{{ i18n.t('Città') }} <span class="required-asterisk">*</span></label>
       <input
         pInputText
         id="cityId"
         formControlName="city"
-        placeholder="es. Roma"
+        [placeholder]="i18n.t('es. Roma')"
         required
         [fluid]="true"
         aria-describedby="cityError"
         [attr.aria-invalid]="isFieldInvalid('city') ? 'true' : null"
       />
       @if (isFieldInvalid('city')) {
-        <small id="cityError" class="field-error" aria-live="polite"> Inserisci la città. </small>
+        <small id="cityError" class="field-error" aria-live="polite">
+          {{ i18n.t('Inserisci la città.') }}
+        </small>
       }
     </div>
   </div>
 
   <div class="form-group">
     <label id="descriptionLabel" for="descriptionId">
-      Descrizione <span class="required-asterisk">*</span>
+      {{ i18n.t('Descrizione') }} <span class="required-asterisk">*</span>
     </label>
     <p-editor
       formControlName="description"
       [required]="true"
       [invalid]="isFieldInvalid('description')"
       [style]="{ height: '150px' }"
-      placeholder="Descrivi questo luogo..."
+      [placeholder]="i18n.t('Descrivi questo luogo...')"
       (onInit)="onEditorInit($event)"
       (onTextChange)="onDescriptionTextChange($event)"
       (onBlur)="onEditorBlur()"
@@ -193,22 +195,22 @@
           <button
             type="button"
             class="ql-bold"
-            aria-label="Grassetto"
-            pTooltip="Grassetto"
+            [attr.aria-label]="i18n.t('Grassetto')"
+            [pTooltip]="i18n.t('Grassetto')"
             tooltipPosition="top"
           ></button>
           <button
             type="button"
             class="ql-italic"
-            aria-label="Corsivo"
-            pTooltip="Corsivo"
+            [attr.aria-label]="i18n.t('Corsivo')"
+            [pTooltip]="i18n.t('Corsivo')"
             tooltipPosition="top"
           ></button>
           <button
             type="button"
             class="ql-underline"
-            aria-label="Sottolineato"
-            pTooltip="Sottolineato"
+            [attr.aria-label]="i18n.t('Sottolineato')"
+            [pTooltip]="i18n.t('Sottolineato')"
             tooltipPosition="top"
           ></button>
         </span>
@@ -218,16 +220,16 @@
             type="button"
             class="ql-list"
             value="ordered"
-            aria-label="Elenco numerato"
-            pTooltip="Elenco numerato"
+            [attr.aria-label]="i18n.t('Elenco numerato')"
+            [pTooltip]="i18n.t('Elenco numerato')"
             tooltipPosition="top"
           ></button>
           <button
             type="button"
             class="ql-list"
             value="bullet"
-            aria-label="Elenco puntato"
-            pTooltip="Elenco puntato"
+            [attr.aria-label]="i18n.t('Elenco puntato')"
+            [pTooltip]="i18n.t('Elenco puntato')"
             tooltipPosition="top"
           ></button>
         </span>
@@ -237,32 +239,32 @@
             type="button"
             class="ql-align"
             value=""
-            aria-label="Allinea a sinistra"
-            pTooltip="Allinea a sinistra"
+            [attr.aria-label]="i18n.t('Allinea a sinistra')"
+            [pTooltip]="i18n.t('Allinea a sinistra')"
             tooltipPosition="top"
           ></button>
           <button
             type="button"
             class="ql-align"
             value="center"
-            aria-label="Allinea al centro"
-            pTooltip="Allinea al centro"
+            [attr.aria-label]="i18n.t('Allinea al centro')"
+            [pTooltip]="i18n.t('Allinea al centro')"
             tooltipPosition="top"
           ></button>
           <button
             type="button"
             class="ql-align"
             value="right"
-            aria-label="Allinea a destra"
-            pTooltip="Allinea a destra"
+            [attr.aria-label]="i18n.t('Allinea a destra')"
+            [pTooltip]="i18n.t('Allinea a destra')"
             tooltipPosition="top"
           ></button>
           <button
             type="button"
             class="ql-align"
             value="justify"
-            aria-label="Giustifica"
-            pTooltip="Giustifica"
+            [attr.aria-label]="i18n.t('Giustifica')"
+            [pTooltip]="i18n.t('Giustifica')"
             tooltipPosition="top"
           ></button>
         </span>
@@ -271,8 +273,8 @@
           <button
             type="button"
             class="ql-link"
-            aria-label="Inserisci link"
-            pTooltip="Inserisci link"
+            [attr.aria-label]="i18n.t('Inserisci link')"
+            [pTooltip]="i18n.t('Inserisci link')"
             tooltipPosition="top"
           ></button>
         </span>
@@ -288,9 +290,13 @@
     @if (isFieldInvalid('description')) {
       <small id="descriptionError" class="field-error" aria-live="polite">
         @if (placeForm.get('description')?.hasError('required')) {
-          Inserisci una descrizione.
+          {{ i18n.t('Inserisci una descrizione.') }}
         } @else {
-          La descrizione non può superare {{ descriptionMaxLength }} caratteri.
+          {{
+            i18n.t('La descrizione non può superare {max} caratteri.', {
+              max: descriptionMaxLength,
+            })
+          }}
         }
       </small>
     }
@@ -298,8 +304,8 @@
 
   <div class="form-group">
     <span id="imageLabel" class="form-label-title">
-      Immagine <span class="required-asterisk">*</span>
-      <span class="visually-hidden">(obbligatoria)</span>
+      {{ i18n.t('Immagine') }} <span class="required-asterisk">*</span>
+      <span class="visually-hidden">{{ i18n.t('(obbligatoria)') }}</span>
     </span>
 
     <p-fileupload
@@ -311,10 +317,10 @@
       [fileLimit]="1"
       [showUploadButton]="false"
       [showCancelButton]="false"
-      invalidFileSizeMessageSummary="File troppo grande"
-      invalidFileSizeMessageDetail="La dimensione massima consentita è 5 MB."
-      invalidFileTypeMessageSummary="Formato non supportato"
-      invalidFileTypeMessageDetail="Sono accettati file JPG, PNG e WEBP."
+      [invalidFileSizeMessageSummary]="i18n.t('File troppo grande')"
+      [invalidFileSizeMessageDetail]="i18n.t('La dimensione massima consentita è 5 MB.')"
+      [invalidFileTypeMessageSummary]="i18n.t('Formato non supportato')"
+      [invalidFileTypeMessageDetail]="i18n.t('Sono accettati file JPG, PNG e WEBP.')"
       styleClass="image-uploader"
       [pt]="{
         input: {
@@ -355,8 +361,8 @@
             [disabled]="!!files?.length"
             [attr.aria-label]="
               files?.length
-                ? 'Immagine selezionata: ' + files[0].name
-                : 'Clicca o trascina qui per scegliere un’immagine'
+                ? i18n.t('Immagine selezionata: {name}', { name: files[0].name })
+                : i18n.t('Clicca o trascina qui per scegliere un’immagine')
             "
             aria-describedby="imageHint"
             (click)="chooseCallback()"
@@ -368,7 +374,7 @@
             @if (files?.length) {
               <span class="upload-filename">{{ files[0].name }}</span>
             } @else {
-              <span class="upload-cta">Clicca o trascina qui</span>
+              <span class="upload-cta">{{ i18n.t('Clicca o trascina qui') }}</span>
             }
 
             <span id="imageHint" class="upload-hint">JPG, PNG, WEBP — max 5 MB</span>
@@ -382,8 +388,8 @@
               [text]="true"
               severity="secondary"
               class="upload-remove"
-              aria-label="Rimuovi immagine"
-              pTooltip="Rimuovi immagine"
+              [attr.aria-label]="i18n.t('Rimuovi immagine')"
+              [pTooltip]="i18n.t('Rimuovi immagine')"
               tooltipPosition="top"
               (click)="removeFileCallback($event, 0)"
             >
@@ -398,7 +404,7 @@
   <div class="form-footer">
     <p-button
       type="button"
-      label="Annulla"
+      [label]="i18n.t('Annulla')"
       severity="secondary"
       [outlined]="true"
       (onClick)="onAnnulla()"
@@ -407,7 +413,7 @@
     <p-button
       type="submit"
       icon="pi pi-plus"
-      [label]="isSubmitting() ? 'Salvataggio...' : 'Aggiungi'"
+      [label]="i18n.t(isSubmitting() ? 'Salvataggio...' : 'Aggiungi')"
       [loading]="isSubmitting()"
       [disabled]="placeForm.invalid || !selectedFile() || isSubmitting()"
     ></p-button>
@@ -420,12 +426,12 @@
       <p-progress-spinner
         strokeWidth="4"
         [style]="{ width: '3rem', height: '3rem' }"
-        ariaLabel="Caricamento in corso"
+        [ariaLabel]="i18n.t('Caricamento in corso')"
       />
 
       <div>
-        <h2>Stiamo aggiungendo il luogo</h2>
-        <p>Caricamento dell’immagine e salvataggio dei dati in corso…</p>
+        <h2>{{ i18n.t('Stiamo aggiungendo il luogo') }}</h2>
+        <p>{{ i18n.t('Caricamento dell’immagine e salvataggio dei dati in corso…') }}</p>
       </div>
     </section>
   }
@@ -434,16 +440,16 @@
     <section class="submission-feedback" aria-live="polite">
       <p-message severity="success" [closable]="false" styleClass="submission-message">
         <div class="submission-message__content">
-          <strong>Luogo aggiunto con successo</strong>
-          <span>Il contenuto è stato pubblicato correttamente.</span>
+          <strong>{{ i18n.t('Luogo aggiunto con successo') }}</strong>
+          <span>{{ i18n.t('Il contenuto è stato pubblicato correttamente.') }}</span>
         </div>
       </p-message>
 
-      <p>Puoi visualizzare subito la pagina del luogo appena pubblicato.</p>
+      <p>{{ i18n.t('Puoi visualizzare subito la pagina del luogo appena pubblicato.') }}</p>
 
       <p-button
         type="button"
-        label="Visualizza il luogo"
+        [label]="i18n.t('Visualizza il luogo')"
         icon="ph ph-arrow-right"
         iconPos="right"
         (onClick)="viewCreatedContent()"
@@ -455,14 +461,14 @@
     <section class="submission-feedback" aria-live="assertive">
       <p-message severity="error" [closable]="false" styleClass="submission-message">
         <div class="submission-message__content">
-          <strong>Qualcosa è andato storto</strong>
-          <span>{{ submissionError() }}</span>
+          <strong>{{ i18n.t('Qualcosa è andato storto') }}</strong>
+          <span>{{ i18n.t(submissionError()) }}</span>
         </div>
       </p-message>
 
       <p-button
         type="button"
-        label="Riprova"
+        [label]="i18n.t('Riprova')"
         icon="ph ph-arrow-counter-clockwise"
         (onClick)="retrySubmission()"
       />
