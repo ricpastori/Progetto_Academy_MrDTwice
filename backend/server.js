@@ -1,30 +1,30 @@
-const express = require('express');
-const cors = require('cors');
 const db = require('./db');
-const apiService = require('./src/services/ApiService');
-const apiRoutes = require('./src/routes/ApiRoutes');
-
-const app = express();
-const port = 8080;
-
-app.use(cors());
-app.use(express.json());
-app.use(apiRoutes);
+const { createApp } = require('./src/app');
+const port = Number(process.env.PORT || 8080);
 
 async function startServer() {
   try {
     await db.initDatabase();
 
-    // let x = await apiService.getContentByTagOrderByRegion();
-    // console.log(x);
-
-    console.log(' Connessione a Supabase riuscita');
-
-    app.listen(port, () => {
-      console.log(`Server avviato su http://localhost:${port}`);
+    console.log(`Database SQLite pronto: ${db.databasePath}`);
+    const app = createApp();
+    const server = app.listen(port, () => {
+      console.log(`Server avviato su http://localhost:${server.address().port}`);
     });
+    server.on('error', (error) => {
+      console.error('Errore avvio server:', error.message);
+      db.database.close();
+      process.exitCode = 1;
+    });
+    const shutdown = () =>
+      server.close(() => {
+        db.database.close();
+        process.exit(0);
+      });
+    process.once('SIGINT', shutdown);
+    process.once('SIGTERM', shutdown);
   } catch (error) {
-    console.error('Errore connessione Supabase:', error.message);
+    console.error('Errore inizializzazione SQLite:', error.message);
     process.exit(1);
   }
 }

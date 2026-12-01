@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  MVP academy con frontend Angular, backend Express e database Supabase.
+  MVP academy con frontend Angular, backend Express e database SQLite locale.
 </p>
 
 <p align="center">
@@ -84,7 +84,7 @@ Per lavorare al codice:
 | Area | Tecnologie |
 |---|---|
 | Frontend | <img alt="Angular" src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white"> <img alt="PrimeNG" src="https://img.shields.io/badge/PrimeNG-0D6EFD?style=for-the-badge&logo=primeng&logoColor=white"> |
-| Backend e dati | <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white"> <img alt="Express" src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white"> <img alt="Supabase" src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white"> <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white"> |
+| Backend e dati | <img alt="Node.js" src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white"> <img alt="Express" src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white"> <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white"> |
 | Tooling | <img alt="npm" src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white"> <img alt="PostCSS" src="https://img.shields.io/badge/PostCSS-DD3A0A?style=for-the-badge&logo=postcss&logoColor=white"> <img alt="ESLint" src="https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white"> <img alt="Prettier" src="https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black"> |
 
 I dettagli tecnici e lo stato delle integrazioni sono raccolti nello
@@ -96,7 +96,7 @@ I dettagli tecnici e lo stato delle integrazioni sono raccolti nello
 - Cercare e filtrare per regione, citta', categoria o tag.
 - Aprire la scheda dettaglio di un luogo.
 - Aggiungere un nuovo luogo con informazioni base e immagine.
-- Caricare immagini su Supabase Storage.
+- Caricare immagini sul backend locale.
 - Esprimere apprezzamento sui luoghi tramite like e dislike.
 
 Fuori scope per la prima versione:
@@ -127,10 +127,19 @@ npm install
 npm start
 ```
 
-Entrambe le applicazioni richiedono una versione Node.js supportata da Angular 21;
-il progetto indica Node 24 in `.nvmrc`. Il backend richiede inoltre un file `.env`
-con le variabili database e Supabase Storage descritte nella
-[Guida setup locale](docs/setup-guide.md).
+Usa Node 24, indicato in `.nvmrc`. Il backend crea automaticamente
+`backend/data/mrdtwice.sqlite` con **240 luoghi reali, 20 regioni, 4 categorie e
+27 sottocategorie**. Nomi e località sono documentati nel [catalogo delle fonti](backend/src/database/real-places.json);
+solo le descrizioni sono esempi di contributi utente. I voti iniziali sono zero.
+Ogni entità del catalogo dispone di dati italiani e inglesi: lo switch IT/EN carica
+la versione corrispondente dalle API, mantenendo condivisi ID, voti e immagini.
+Dati aggiunti e voti rimangono salvati ai riavvii. Non servono
+credenziali Supabase o un file `.env`. I vecchi connettori sono conservati commentati
+in `backend/src/integrations/supabase-reference.js`.
+
+Se la porta 4200 è già occupata da un altro progetto, avvia il frontend con
+`npm start -- --port 4201`. Gli upload locali sono salvati in `backend/uploads/`.
+I dettagli sono nella [Guida setup locale](docs/setup-guide.md).
 
 ## Struttura
 

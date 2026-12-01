@@ -27,3 +27,7 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Database SQLite e immagini caricate durante lo sviluppo locale
+/backend/data/
+/backend/uploads/

@@ -1,5 +1,9 @@
 # 05 - Flusso backend e API
 
+> Modalità locale attuale: i contratti API di questo documento sono mantenuti,
+> ma database e upload usano SQLite e disco locale. Le sezioni Supabase descrivono
+> l’integrazione originale, conservata commentata. Vedi la [guida setup](setup-guide.md).
+
 [<- Setup locale](setup-guide.md) | [Indice docs](README.md) | [Prossimo: Style guide ->](style-guide.md)
 
 Questo capitolo descrive il flusso dati implementato tra Angular, Express,

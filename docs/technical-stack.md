@@ -10,11 +10,11 @@ dello stack.
 ```text
 Angular frontend
   -> REST JSON API Express
-  -> PostgreSQL hosted on Supabase
+  -> SQLite locale (node:sqlite)
 
 Angular frontend
   -> Express multipart endpoint
-  -> Supabase Storage per upload immagini
+  -> File locali in backend/uploads
 ```
 
 La repository contiene due applicazioni npm separate:
@@ -110,16 +110,15 @@ build. La disattivazione non modifica gli artefatti prodotti.
 
 Tecnologie principali:
 
-- Node.js
+- Node.js 24
 - Express `^5.2.1`
 - CommonJS
 - CORS
 - dotenv
-- PostgreSQL driver `pg`
-- Supabase PostgreSQL come database hosted
+- SQLite integrato tramite `node:sqlite`
 - Multer per ricevere upload multipart in memoria
-- `@supabase/supabase-js` per caricare immagini su Supabase Storage
-- `uuid` per generare nomi file unici nello Storage
+- `node:fs` per gli upload locali e `node:crypto` per i nomi file unici
+- Connettori `pg` e Supabase conservati commentati in `src/integrations/supabase-reference.js`
 
 Struttura corrente:
 
@@ -149,46 +148,50 @@ npm run format:check
 
 Note di stato:
 
-- `server.js` inizializza Express, abilita CORS e JSON body parsing, poi testa la
-  connessione al database e monta `ApiRoutes.js`.
-- `ApiService.js` usa un pool `pg` per dati, like e dislike.
-- Lo stesso service usa il client Supabase esclusivamente per lo Storage immagini.
-- I file `ItemsDaModificare.*` sono template legacy non montati dal server e non
-  partecipano al flusso applicativo.
+- `server.js` inizializza lo schema SQLite e il seed, poi avvia Express.
+- `src/app.js` configura CORS, JSON, API e file upload statici.
+- `ApiService.js` usa query SQLite con parametri per dati, like e dislike.
+- I file `ItemsDaModificare.*` sono template legacy non montati; il vecchio service
+  Supabase è commentato.
 
 ## Database e Storage
 
-Database previsto:
+Il database predefinito è `backend/data/mrdtwice.sqlite`, creato al primo avvio.
+`src/database/schema.sql` definisce `regions`, `tags`, `sub_tags`, `content` e
+`seed_versions`, oltre a `place_sources` per la provenienza del catalogo, con vincoli di relazione e indici per filtri e ordinamenti.
 
-- Supabase PostgreSQL.
+`src/database/seed.js` inserisce una sola volta 240 luoghi reali nelle 20
+regioni italiane, 4 categorie e 27 sottocategorie. Nomi, comuni e riferimenti sono
+versionati in `src/database/real-places.json` e la provenienza è salvata anche
+nella tabella `place_sources`. Solo le descrizioni sono esempi di contributi utente;
+voti iniziali a zero e timestamp assegnati all'inserimento. Le schede senza immagini
+specifiche mostrano un segnaposto. Nuovi contenuti e voti persistono.
 
-Tabelle di dominio previste o gia' citate dal codice:
+La migrazione dal precedente seed fittizio crea un backup SQLite completo e
+rimuove solo le righe riconoscibili del vecchio seed, conservando i contenuti utente.
 
-- `regions`
-- `tags`
-- `sub_tags`
-- `content`
+Le versioni IT/EN sono memorizzate in `region_translations`, `tag_translations`,
+`sub_tag_translations` e `content_translations`, con chiave composta da ID e lingua.
+`src/database/translations.js` applica la migrazione idempotente dal catalogo
+`en.json`. Il parametro API `lang=it|en` seleziona i campi tradotti, senza duplicare
+identità, voti o immagini. I nuovi contributi privi di traduzione usano come fallback
+il testo originale. Il frontend ricarica le collezioni e i contenuti tramite stream
+legati a `LanguageService`, annullando le richieste della lingua precedente.
 
-Storage immagini:
+Gli upload sono salvati in `backend/uploads/` ed esposti da Express su `/uploads`.
+Formati accettati: JPG, PNG e WEBP, massimo 5 MB. Il frontend riceve `publicUrl`
+e la invia nel payload del nuovo contenuto.
 
-- Bucket: `mrdtwice-images`
-- Visibilita' prevista: pubblica per leggere le immagini caricate.
-- Upload: il frontend invia un multipart al backend, che usa il client Supabase.
-- Formati previsti: JPEG, PNG, WEBP.
-- Workflow: il frontend carica il file su Storage, riceve la URL pubblica e invia
-  quella URL al backend dentro il payload del contenuto.
-
-Variabili backend:
+Configurazione opzionale, senza credenziali cloud:
 
 ```text
-DB_HOST
-DB_PORT
-DB_USER
-DB_PASSWORD
-DB_NAME
-SUPABASE_URL
-SUPABASE_KEY
+PORT=8080
+SQLITE_PATH=data/mrdtwice.sqlite
+UPLOAD_DIR=uploads
 ```
+
+Le vecchie variabili PostgreSQL/Supabase non vengono usate. I connettori originali
+restano commentati in `backend/src/integrations/supabase-reference.js`.
 
 ## API implementate
 
@@ -226,7 +229,7 @@ Backend:
 
 - Server Node/Express avviato da `server.js`.
 - Porta locale attuale: `8080`.
-- Richiede variabili d'ambiente per database e Supabase Storage prima dell'avvio.
+- Non richiede credenziali cloud. Conservare database e upload su disco persistente.
 
 Approfondimento: [Deployment](deployment-guide.md).
 
@@ -242,11 +245,11 @@ Backend:
 - ESLint
 - Prettier
 
-Per l'MVP i test automatizzati sono fuori scope. La verifica richiesta e':
+Il backend include test di integrazione con `npm test`. La verifica richiesta è:
 
 - Lint e format check nelle cartelle modificate.
 - Build frontend senza errori.
-- Avvio backend e connessione database.
+- Avvio backend e inizializzazione SQLite con seed idempotente.
 - Verifica manuale dei flussi principali: lista luoghi, dettaglio, creazione luogo,
   upload immagine, like e dislike.
 

@@ -1,0 +1,1150 @@
+{
+  "regions": {
+    "1": {
+      "name": "Abruzzo",
+      "description": "Mountains, villages and landscapes to explore."
+    },
+    "2": {
+      "name": "Basilicata",
+      "description": "Villages, hills and routes to discover."
+    },
+    "3": {
+      "name": "Calabria",
+      "description": "Coastlines, traditions and trails through nature."
+    },
+    "4": {
+      "name": "Campania",
+      "description": "Art, flavours and views of the sea."
+    },
+    "5": {
+      "name": "Emilia-Romagna",
+      "description": "Art cities, good food and a warm welcome."
+    },
+    "6": {
+      "name": "Friuli Venezia Giulia",
+      "description": "Cultures, mountains and glimpses of the sea."
+    },
+    "7": {
+      "name": "Lazio",
+      "description": "History, gardens and villages with stories to tell."
+    },
+    "8": {
+      "name": "Liguria",
+      "description": "Trails, colours and scents of the coast."
+    },
+    "9": {
+      "name": "Lombardy",
+      "description": "Cities, lakes and Alpine scenery."
+    },
+    "10": {
+      "name": "Marche",
+      "description": "Hills, villages and artistic treasures."
+    },
+    "11": {
+      "name": "Molise",
+      "description": "Small villages and memorable encounters with nature."
+    },
+    "12": {
+      "name": "Piedmont",
+      "description": "Mountains, squares and culinary traditions."
+    },
+    "13": {
+      "name": "Apulia",
+      "description": "White stone, local flavours and Mediterranean landscapes."
+    },
+    "14": {
+      "name": "Sardinia",
+      "description": "Sea, nature and traditions to discover."
+    },
+    "15": {
+      "name": "Sicily",
+      "description": "Stories, colours and flavours to experience."
+    },
+    "16": {
+      "name": "Tuscany",
+      "description": "Art, rolling hills and routes through villages."
+    },
+    "17": {
+      "name": "Trentino-Alto Adige",
+      "description": "Valleys, trails and mountain views."
+    },
+    "18": {
+      "name": "Umbria",
+      "description": "Green landscapes, art and villages to explore."
+    },
+    "19": {
+      "name": "Aosta Valley",
+      "description": "Castles, valleys and Alpine scenery."
+    },
+    "20": {
+      "name": "Veneto",
+      "description": "Art cities and routes through waterways and hills."
+    }
+  },
+  "tags": {
+    "1": {
+      "name": "Culture"
+    },
+    "2": {
+      "name": "Food"
+    },
+    "3": {
+      "name": "Nature"
+    },
+    "4": {
+      "name": "Attractions"
+    }
+  },
+  "subTags": {
+    "1": {
+      "name": "Museums"
+    },
+    "2": {
+      "name": "Monuments"
+    },
+    "3": {
+      "name": "Archaeological sites"
+    },
+    "4": {
+      "name": "Churches and religious sites"
+    },
+    "5": {
+      "name": "Castles and fortresses"
+    },
+    "6": {
+      "name": "Theatres"
+    },
+    "7": {
+      "name": "Historic architecture"
+    },
+    "8": {
+      "name": "Restaurants"
+    },
+    "9": {
+      "name": "Local restaurants"
+    },
+    "10": {
+      "name": "Fast Food"
+    },
+    "11": {
+      "name": "Street Food"
+    },
+    "12": {
+      "name": "Bars and cafés"
+    },
+    "13": {
+      "name": "Pastry shops"
+    },
+    "14": {
+      "name": "Parks and gardens"
+    },
+    "15": {
+      "name": "Trails"
+    },
+    "16": {
+      "name": "Lakes"
+    },
+    "17": {
+      "name": "Beaches"
+    },
+    "18": {
+      "name": "Waterfalls"
+    },
+    "19": {
+      "name": "Nature reserves"
+    },
+    "20": {
+      "name": "Viewpoints"
+    },
+    "21": {
+      "name": "Villages"
+    },
+    "22": {
+      "name": "Squares"
+    },
+    "23": {
+      "name": "Markets"
+    },
+    "24": {
+      "name": "Experiences"
+    },
+    "25": {
+      "name": "Caves"
+    },
+    "26": {
+      "name": "Food shops"
+    },
+    "27": {
+      "name": "Ice cream shops"
+    }
+  },
+  "descriptions": [
+    "A stop I like to include on a walk, taking time to notice the details and follow my curiosity. I would recommend it to anyone who enjoys discovering a place at an unhurried pace.",
+    "A stop to share with someone who enjoys exploring local flavours and choosing according to their own tastes. For me, it is also a chance to slow down and enjoy the moment.",
+    "I like to set aside time to take in the landscape and switch off from everyday routines. This is the kind of stop I would choose for a day of exploration.",
+    "A stop I would add to a walking itinerary, leaving room for curiosity and spontaneous breaks. For me, the best part is discovering details I had not expected."
+  ],
+  "descriptionNote": "Sample description for the demo: not submitted by a real user.",
+  "places": {
+    "real-001": {
+      "place": "Basilica of Santa Maria di Collemaggio",
+      "city": "L'Aquila"
+    },
+    "real-002": {
+      "place": "Basilica of San Bernardino",
+      "city": "L'Aquila"
+    },
+    "real-003": {
+      "place": "National Museum of Abruzzo",
+      "city": "L'Aquila"
+    },
+    "real-004": {
+      "place": "MAXXI L'Aquila",
+      "city": "L'Aquila"
+    },
+    "real-005": {
+      "place": "Rocca Calascio",
+      "city": "Calascio"
+    },
+    "real-006": {
+      "place": "Lake Scanno",
+      "city": "Scanno and Villalago"
+    },
+    "real-007": {
+      "place": "Verde Waterfalls",
+      "city": "Borrello"
+    },
+    "real-008": {
+      "place": "Sorgenti del Pescara Nature Reserve",
+      "city": "Popoli Terme"
+    },
+    "real-009": {
+      "place": "Sorelle Nurzia – Bazzano factory shop",
+      "city": "L'Aquila"
+    },
+    "real-010": {
+      "place": "Confetti Pelino",
+      "city": "Sulmona"
+    },
+    "real-011": {
+      "place": "Cathedral Square",
+      "city": "L'Aquila"
+    },
+    "real-012": {
+      "place": "Santo Stefano di Sessanio",
+      "city": "Santo Stefano di Sessanio"
+    },
+    "real-013": {
+      "place": "Matera Cathedral",
+      "city": "Matera"
+    },
+    "real-014": {
+      "place": "National Museum of Matera – Palazzo Lanfranchi",
+      "city": "Matera"
+    },
+    "real-015": {
+      "place": "Venosa Archaeological Park",
+      "city": "Venosa"
+    },
+    "real-016": {
+      "place": "Melfi Castle",
+      "city": "Melfi"
+    },
+    "real-017": {
+      "place": "National Archaeological Museum of Basilicata",
+      "city": "Potenza"
+    },
+    "real-018": {
+      "place": "Murgia Materana Park",
+      "city": "Matera"
+    },
+    "real-019": {
+      "place": "Lake Pantano di Pignola Nature Reserve",
+      "city": "Pignola"
+    },
+    "real-020": {
+      "place": "Monticchio Lakes",
+      "city": "Rionero in Vulture"
+    },
+    "real-021": {
+      "place": "Vitantonio Lombardo Restaurant",
+      "city": "Matera"
+    },
+    "real-022": {
+      "place": "Schiuma Pastry Shop",
+      "city": "Matera"
+    },
+    "real-023": {
+      "place": "Piazza Vittorio Veneto",
+      "city": "Matera"
+    },
+    "real-024": {
+      "place": "Murgia Timone Viewpoint",
+      "city": "Matera"
+    },
+    "real-025": {
+      "place": "National Archaeological Museum of Reggio Calabria",
+      "city": "Reggio Calabria"
+    },
+    "real-026": {
+      "place": "Aragonese Castle",
+      "city": "Reggio Calabria"
+    },
+    "real-027": {
+      "place": "Reggio Calabria Cathedral",
+      "city": "Reggio Calabria"
+    },
+    "real-028": {
+      "place": "Reggio Calabria Civic Art Gallery",
+      "city": "Reggio Calabria"
+    },
+    "real-029": {
+      "place": "Bergamot Museum",
+      "city": "Reggio Calabria"
+    },
+    "real-030": {
+      "place": "Umberto I Public Gardens",
+      "city": "Reggio Calabria"
+    },
+    "real-031": {
+      "place": "Lake Cecita",
+      "city": "Spezzano della Sila"
+    },
+    "real-032": {
+      "place": "Rotonda Beach",
+      "city": "Tropea"
+    },
+    "real-033": {
+      "place": "Cesare Ice Cream Shop",
+      "city": "Reggio Calabria"
+    },
+    "real-034": {
+      "place": "Cordon Bleu Pastry Shop",
+      "city": "Reggio Calabria"
+    },
+    "real-035": {
+      "place": "Piazza Italia",
+      "city": "Reggio Calabria"
+    },
+    "real-036": {
+      "place": "Chianalea",
+      "city": "Scilla"
+    },
+    "real-037": {
+      "place": "National Archaeological Museum of Naples",
+      "city": "Naples"
+    },
+    "real-038": {
+      "place": "Sansevero Chapel Museum",
+      "city": "Naples"
+    },
+    "real-039": {
+      "place": "Castel Nuovo",
+      "city": "Naples"
+    },
+    "real-040": {
+      "place": "Royal Palace of Naples",
+      "city": "Naples"
+    },
+    "real-041": {
+      "place": "Naples Cathedral",
+      "city": "Naples"
+    },
+    "real-042": {
+      "place": "Royal Park of Capodimonte",
+      "city": "Naples"
+    },
+    "real-043": {
+      "place": "Virgiliano Park",
+      "city": "Naples"
+    },
+    "real-044": {
+      "place": "Naples Botanical Garden",
+      "city": "Naples"
+    },
+    "real-045": {
+      "place": "Gran Caffè Gambrinus",
+      "city": "Naples"
+    },
+    "real-046": {
+      "place": "Antica Pizzeria da Michele",
+      "city": "Naples"
+    },
+    "real-047": {
+      "place": "Piazza del Plebiscito",
+      "city": "Naples"
+    },
+    "real-048": {
+      "place": "Piazza Dante",
+      "city": "Naples"
+    },
+    "real-049": {
+      "place": "Bologna Archaeological Civic Museum",
+      "city": "Bologna"
+    },
+    "real-050": {
+      "place": "Archiginnasio of Bologna",
+      "city": "Bologna"
+    },
+    "real-051": {
+      "place": "Basilica of San Petronio",
+      "city": "Bologna"
+    },
+    "real-052": {
+      "place": "The Two Towers",
+      "city": "Bologna"
+    },
+    "real-053": {
+      "place": "National Art Gallery of Bologna",
+      "city": "Bologna"
+    },
+    "real-054": {
+      "place": "Margherita Gardens",
+      "city": "Bologna"
+    },
+    "real-055": {
+      "place": "Montagnola Park",
+      "city": "Bologna"
+    },
+    "real-056": {
+      "place": "Villa Ghigi Park",
+      "city": "Bologna"
+    },
+    "real-057": {
+      "place": "Osteria del Sole",
+      "city": "Bologna"
+    },
+    "real-058": {
+      "place": "Tamburini",
+      "city": "Bologna"
+    },
+    "real-059": {
+      "place": "Piazza Maggiore",
+      "city": "Bologna"
+    },
+    "real-060": {
+      "place": "Mercato di Mezzo",
+      "city": "Bologna"
+    },
+    "real-061": {
+      "place": "Miramare Castle",
+      "city": "Trieste"
+    },
+    "real-062": {
+      "place": "Revoltella Museum",
+      "city": "Trieste"
+    },
+    "real-063": {
+      "place": "San Giusto Castle",
+      "city": "Trieste"
+    },
+    "real-064": {
+      "place": "San Giusto Cathedral",
+      "city": "Trieste"
+    },
+    "real-065": {
+      "place": "Roman Theatre of Trieste",
+      "city": "Trieste"
+    },
+    "real-066": {
+      "place": "Grotta Gigante",
+      "city": "Sgonico"
+    },
+    "real-067": {
+      "place": "Val Rosandra Nature Reserve",
+      "city": "San Dorligo della Valle"
+    },
+    "real-068": {
+      "place": "Carsiana Botanical Garden",
+      "city": "Sgonico"
+    },
+    "real-069": {
+      "place": "Antico Caffè San Marco",
+      "city": "Trieste"
+    },
+    "real-070": {
+      "place": "Buffet da Pepi",
+      "city": "Trieste"
+    },
+    "real-071": {
+      "place": "Piazza Unità d'Italia",
+      "city": "Trieste"
+    },
+    "real-072": {
+      "place": "Piazza della Borsa",
+      "city": "Trieste"
+    },
+    "real-073": {
+      "place": "Colosseum",
+      "city": "Rome"
+    },
+    "real-074": {
+      "place": "Pantheon",
+      "city": "Rome"
+    },
+    "real-075": {
+      "place": "Capitoline Museums",
+      "city": "Rome"
+    },
+    "real-076": {
+      "place": "Castel Sant'Angelo",
+      "city": "Rome"
+    },
+    "real-077": {
+      "place": "Basilica of St John Lateran",
+      "city": "Rome"
+    },
+    "real-078": {
+      "place": "Villa Borghese",
+      "city": "Rome"
+    },
+    "real-079": {
+      "place": "Aqueduct Park",
+      "city": "Rome"
+    },
+    "real-080": {
+      "place": "Rome Botanical Garden",
+      "city": "Rome"
+    },
+    "real-081": {
+      "place": "Sant'Eustachio Il Caffè",
+      "city": "Rome"
+    },
+    "real-082": {
+      "place": "La Casa del Caffè Tazza d'Oro",
+      "city": "Rome"
+    },
+    "real-083": {
+      "place": "Piazza Navona",
+      "city": "Rome"
+    },
+    "real-084": {
+      "place": "Campo de' Fiori Market",
+      "city": "Rome"
+    },
+    "real-085": {
+      "place": "Doge's Palace",
+      "city": "Genoa"
+    },
+    "real-086": {
+      "place": "Strada Nuova Museums",
+      "city": "Genoa"
+    },
+    "real-087": {
+      "place": "Royal Palace",
+      "city": "Genoa"
+    },
+    "real-088": {
+      "place": "Galata Maritime Museum",
+      "city": "Genoa"
+    },
+    "real-089": {
+      "place": "San Lorenzo Cathedral",
+      "city": "Genoa"
+    },
+    "real-090": {
+      "place": "Nervi Parks",
+      "city": "Genoa"
+    },
+    "real-091": {
+      "place": "Villa Durazzo-Pallavicini",
+      "city": "Genoa"
+    },
+    "real-092": {
+      "place": "Villetta Di Negro",
+      "city": "Genoa"
+    },
+    "real-093": {
+      "place": "Pietro Romanengo fu Stefano",
+      "city": "Genoa"
+    },
+    "real-094": {
+      "place": "Mangini Pastry Shop",
+      "city": "Genoa"
+    },
+    "real-095": {
+      "place": "Piazza De Ferrari",
+      "city": "Genoa"
+    },
+    "real-096": {
+      "place": "Boccadasse",
+      "city": "Genoa"
+    },
+    "real-097": {
+      "place": "Milan Cathedral",
+      "city": "Milan"
+    },
+    "real-098": {
+      "place": "Brera Art Gallery",
+      "city": "Milan"
+    },
+    "real-099": {
+      "place": "Sforza Castle",
+      "city": "Milan"
+    },
+    "real-100": {
+      "place": "Leonardo da Vinci National Museum of Science and Technology",
+      "city": "Milan"
+    },
+    "real-101": {
+      "place": "La Scala Theatre",
+      "city": "Milan"
+    },
+    "real-102": {
+      "place": "Sempione Park",
+      "city": "Milan"
+    },
+    "real-103": {
+      "place": "Indro Montanelli Public Gardens",
+      "city": "Milan"
+    },
+    "real-104": {
+      "place": "Brera Botanical Garden",
+      "city": "Milan"
+    },
+    "real-105": {
+      "place": "Marchesi 1824 – Santa Maria alla Porta",
+      "city": "Milan"
+    },
+    "real-106": {
+      "place": "Luini",
+      "city": "Milan"
+    },
+    "real-107": {
+      "place": "Cathedral Square",
+      "city": "Milan"
+    },
+    "real-108": {
+      "place": "Piazza Gae Aulenti",
+      "city": "Milan"
+    },
+    "real-109": {
+      "place": "Ducal Palace",
+      "city": "Urbino"
+    },
+    "real-110": {
+      "place": "San Ciriaco Cathedral",
+      "city": "Ancona"
+    },
+    "real-111": {
+      "place": "National Archaeological Museum of the Marche",
+      "city": "Ancona"
+    },
+    "real-112": {
+      "place": "Teatro delle Muse",
+      "city": "Ancona"
+    },
+    "real-113": {
+      "place": "Loggia dei Mercanti",
+      "city": "Ancona"
+    },
+    "real-114": {
+      "place": "Cardeto Park",
+      "city": "Ancona"
+    },
+    "real-115": {
+      "place": "Mezzavalle Beach",
+      "city": "Ancona"
+    },
+    "real-116": {
+      "place": "Frasassi Caves",
+      "city": "Genga"
+    },
+    "real-117": {
+      "place": "Caffè Meletti",
+      "city": "Ascoli Piceno"
+    },
+    "real-118": {
+      "place": "Uliassi Restaurant",
+      "city": "Senigallia"
+    },
+    "real-119": {
+      "place": "Piazza del Popolo",
+      "city": "Ascoli Piceno"
+    },
+    "real-120": {
+      "place": "Piazza Duca Federico",
+      "city": "Urbino"
+    },
+    "real-121": {
+      "place": "Monforte Castle",
+      "city": "Campobasso"
+    },
+    "real-122": {
+      "place": "Church of San Giorgio",
+      "city": "Campobasso"
+    },
+    "real-123": {
+      "place": "Samnite Museum",
+      "city": "Campobasso"
+    },
+    "real-124": {
+      "place": "National Museum of the Palaeolithic",
+      "city": "Isernia"
+    },
+    "real-125": {
+      "place": "John Paul II Historical Bell Museum",
+      "city": "Agnone"
+    },
+    "real-126": {
+      "place": "Montedimezzo Nature Reserve",
+      "city": "Vastogirardi"
+    },
+    "real-127": {
+      "place": "Lake Castel San Vincenzo",
+      "city": "Castel San Vincenzo"
+    },
+    "real-128": {
+      "place": "Villa De Capoa",
+      "city": "Campobasso"
+    },
+    "real-129": {
+      "place": "Iannetta Pastry Shop",
+      "city": "Campobasso"
+    },
+    "real-130": {
+      "place": "Di Nucci Cheese Shop",
+      "city": "Agnone"
+    },
+    "real-131": {
+      "place": "Piazza Celestino V",
+      "city": "Isernia"
+    },
+    "real-132": {
+      "place": "Altilia – Saepinum Archaeological Site",
+      "city": "Sepino"
+    },
+    "real-133": {
+      "place": "Egyptian Museum",
+      "city": "Turin"
+    },
+    "real-134": {
+      "place": "National Cinema Museum",
+      "city": "Turin"
+    },
+    "real-135": {
+      "place": "Royal Museums of Turin",
+      "city": "Turin"
+    },
+    "real-136": {
+      "place": "Palazzo Madama",
+      "city": "Turin"
+    },
+    "real-137": {
+      "place": "Basilica of Superga",
+      "city": "Turin"
+    },
+    "real-138": {
+      "place": "Valentino Park",
+      "city": "Turin"
+    },
+    "real-139": {
+      "place": "Royal Gardens",
+      "city": "Turin"
+    },
+    "real-140": {
+      "place": "Pellerina Park",
+      "city": "Turin"
+    },
+    "real-141": {
+      "place": "Caffè Al Bicerin",
+      "city": "Turin"
+    },
+    "real-142": {
+      "place": "Caffè San Carlo",
+      "city": "Turin"
+    },
+    "real-143": {
+      "place": "Piazza San Carlo",
+      "city": "Turin"
+    },
+    "real-144": {
+      "place": "Porta Palazzo Market",
+      "city": "Turin"
+    },
+    "real-145": {
+      "place": "Basilica of Saint Nicholas",
+      "city": "Bari"
+    },
+    "real-146": {
+      "place": "Swabian Castle of Bari",
+      "city": "Bari"
+    },
+    "real-147": {
+      "place": "San Sabino Cathedral",
+      "city": "Bari"
+    },
+    "real-148": {
+      "place": "Charles V Castle",
+      "city": "Lecce"
+    },
+    "real-149": {
+      "place": "Roman Theatre of Lecce",
+      "city": "Lecce"
+    },
+    "real-150": {
+      "place": "Bosco e Paludi di Rauccio Regional Nature Park",
+      "city": "Lecce"
+    },
+    "real-151": {
+      "place": "University of Bari Botanical Garden",
+      "city": "Bari"
+    },
+    "real-152": {
+      "place": "Baia dei Turchi",
+      "city": "Otranto"
+    },
+    "real-153": {
+      "place": "Caffè Alvino",
+      "city": "Lecce"
+    },
+    "real-154": {
+      "place": "Ascalone Pastry Shop",
+      "city": "Galatina"
+    },
+    "real-155": {
+      "place": "Cathedral Square",
+      "city": "Lecce"
+    },
+    "real-156": {
+      "place": "Piazza Mercantile",
+      "city": "Bari"
+    },
+    "real-157": {
+      "place": "National Archaeological Museum of Cagliari",
+      "city": "Cagliari"
+    },
+    "real-158": {
+      "place": "Bastion of Saint Remy",
+      "city": "Cagliari"
+    },
+    "real-159": {
+      "place": "Santa Maria Cathedral",
+      "city": "Cagliari"
+    },
+    "real-160": {
+      "place": "Roman Amphitheatre of Cagliari",
+      "city": "Cagliari"
+    },
+    "real-161": {
+      "place": "Royal Palace",
+      "city": "Cagliari"
+    },
+    "real-162": {
+      "place": "Molentargius-Saline Regional Nature Park",
+      "city": "Cagliari, Quartu Sant'Elena, Quartucciu and Selargius"
+    },
+    "real-163": {
+      "place": "Poetto Beach",
+      "city": "Cagliari"
+    },
+    "real-164": {
+      "place": "Cagliari Botanical Garden",
+      "city": "Cagliari"
+    },
+    "real-165": {
+      "place": "Antico Caffè 1855",
+      "city": "Cagliari"
+    },
+    "real-166": {
+      "place": "Tramer Pastry Shop",
+      "city": "Cagliari"
+    },
+    "real-167": {
+      "place": "Piazza Yenne",
+      "city": "Cagliari"
+    },
+    "real-168": {
+      "place": "San Benedetto Civic Market – Piazza Nazzari",
+      "city": "Cagliari"
+    },
+    "real-169": {
+      "place": "Norman Palace",
+      "city": "Palermo"
+    },
+    "real-170": {
+      "place": "Palermo Cathedral",
+      "city": "Palermo"
+    },
+    "real-171": {
+      "place": "Teatro Massimo",
+      "city": "Palermo"
+    },
+    "real-172": {
+      "place": "Antonino Salinas Regional Archaeological Museum",
+      "city": "Palermo"
+    },
+    "real-173": {
+      "place": "Capuchin Catacombs",
+      "city": "Palermo"
+    },
+    "real-174": {
+      "place": "Palermo Botanical Garden",
+      "city": "Palermo"
+    },
+    "real-175": {
+      "place": "Favorita Park",
+      "city": "Palermo"
+    },
+    "real-176": {
+      "place": "Mondello Beach",
+      "city": "Palermo"
+    },
+    "real-177": {
+      "place": "Antica Focacceria San Francesco",
+      "city": "Palermo"
+    },
+    "real-178": {
+      "place": "Cappello Pastry Shop",
+      "city": "Palermo"
+    },
+    "real-179": {
+      "place": "Ballarò Market",
+      "city": "Palermo"
+    },
+    "real-180": {
+      "place": "Quattro Canti",
+      "city": "Palermo"
+    },
+    "real-181": {
+      "place": "Uffizi Galleries",
+      "city": "Florence"
+    },
+    "real-182": {
+      "place": "Accademia Gallery",
+      "city": "Florence"
+    },
+    "real-183": {
+      "place": "Cathedral of Santa Maria del Fiore",
+      "city": "Florence"
+    },
+    "real-184": {
+      "place": "Palazzo Vecchio",
+      "city": "Florence"
+    },
+    "real-185": {
+      "place": "Basilica of Santa Croce",
+      "city": "Florence"
+    },
+    "real-186": {
+      "place": "Boboli Gardens",
+      "city": "Florence"
+    },
+    "real-187": {
+      "place": "Bardini Garden",
+      "city": "Florence"
+    },
+    "real-188": {
+      "place": "Rose Garden",
+      "city": "Florence"
+    },
+    "real-189": {
+      "place": "Caffè Gilli",
+      "city": "Florence"
+    },
+    "real-190": {
+      "place": "All'Antico Vinaio – Via dei Neri",
+      "city": "Florence"
+    },
+    "real-191": {
+      "place": "Piazzale Michelangelo",
+      "city": "Florence"
+    },
+    "real-192": {
+      "place": "Central Market",
+      "city": "Florence"
+    },
+    "real-193": {
+      "place": "MUSE",
+      "city": "Trento"
+    },
+    "real-194": {
+      "place": "Buonconsiglio Castle",
+      "city": "Trento"
+    },
+    "real-195": {
+      "place": "San Vigilio Cathedral",
+      "city": "Trento"
+    },
+    "real-196": {
+      "place": "South Tyrol Museum of Archaeology",
+      "city": "Bolzano"
+    },
+    "real-197": {
+      "place": "Roncolo Castle",
+      "city": "Renon"
+    },
+    "real-198": {
+      "place": "Viote Alpine Botanical Garden",
+      "city": "Trento"
+    },
+    "real-199": {
+      "place": "Lake Carezza",
+      "city": "Nova Levante"
+    },
+    "real-200": {
+      "place": "Lake Tovel",
+      "city": "Ville d'Anaunia"
+    },
+    "real-201": {
+      "place": "Dolcemente Marzari",
+      "city": "Trento"
+    },
+    "real-202": {
+      "place": "Forsterbräu Trento",
+      "city": "Trento"
+    },
+    "real-203": {
+      "place": "Cathedral Square",
+      "city": "Trento"
+    },
+    "real-204": {
+      "place": "Piazza Walther",
+      "city": "Bolzano"
+    },
+    "real-205": {
+      "place": "National Gallery of Umbria",
+      "city": "Perugia"
+    },
+    "real-206": {
+      "place": "Palazzo dei Priori",
+      "city": "Perugia"
+    },
+    "real-207": {
+      "place": "Rocca Paolina",
+      "city": "Perugia"
+    },
+    "real-208": {
+      "place": "Basilica of Saint Francis",
+      "city": "Assisi"
+    },
+    "real-209": {
+      "place": "Orvieto Cathedral",
+      "city": "Orvieto"
+    },
+    "real-210": {
+      "place": "Marmore Waterfall",
+      "city": "Terni"
+    },
+    "real-211": {
+      "place": "Clitunno Springs",
+      "city": "Campello sul Clitunno"
+    },
+    "real-212": {
+      "place": "University of Perugia Botanical Garden",
+      "city": "Perugia"
+    },
+    "real-213": {
+      "place": "Sandri Pastry Shop",
+      "city": "Perugia"
+    },
+    "real-214": {
+      "place": "Antica Latteria",
+      "city": "Perugia"
+    },
+    "real-215": {
+      "place": "Piazza IV Novembre",
+      "city": "Perugia"
+    },
+    "real-216": {
+      "place": "Piazza del Comune",
+      "city": "Assisi"
+    },
+    "real-217": {
+      "place": "Roman Theatre of Aosta",
+      "city": "Aosta"
+    },
+    "real-218": {
+      "place": "Arch of Augustus",
+      "city": "Aosta"
+    },
+    "real-219": {
+      "place": "Roman Forum Cryptoporticus",
+      "city": "Aosta"
+    },
+    "real-220": {
+      "place": "Fénis Castle",
+      "city": "Fénis"
+    },
+    "real-221": {
+      "place": "Fort of Bard",
+      "city": "Bard"
+    },
+    "real-222": {
+      "place": "Paradisia Alpine Botanical Garden",
+      "city": "Cogne"
+    },
+    "real-223": {
+      "place": "Lillaz Waterfalls",
+      "city": "Cogne"
+    },
+    "real-224": {
+      "place": "Blue Lake",
+      "city": "Valtournenche"
+    },
+    "real-225": {
+      "place": "Caffè Nazionale",
+      "city": "Aosta"
+    },
+    "real-226": {
+      "place": "Ad Forum",
+      "city": "Aosta"
+    },
+    "real-227": {
+      "place": "Piazza Émile Chanoux",
+      "city": "Aosta"
+    },
+    "real-228": {
+      "place": "Village of Étroubles",
+      "city": "Étroubles"
+    },
+    "real-229": {
+      "place": "Doge's Palace",
+      "city": "Venice"
+    },
+    "real-230": {
+      "place": "St Mark's Basilica",
+      "city": "Venice"
+    },
+    "real-231": {
+      "place": "Accademia Galleries",
+      "city": "Venice"
+    },
+    "real-232": {
+      "place": "Verona Arena",
+      "city": "Verona"
+    },
+    "real-233": {
+      "place": "Scrovegni Chapel",
+      "city": "Padua"
+    },
+    "real-234": {
+      "place": "Padua Botanical Garden",
+      "city": "Padua"
+    },
+    "real-235": {
+      "place": "Giusti Garden",
+      "city": "Verona"
+    },
+    "real-236": {
+      "place": "Querini Park",
+      "city": "Vicenza"
+    },
+    "real-237": {
+      "place": "Caffè Florian",
+      "city": "Venice"
+    },
+    "real-238": {
+      "place": "Caffè Pedrocchi",
+      "city": "Padua"
+    },
+    "real-239": {
+      "place": "St Mark's Square",
+      "city": "Venice"
+    },
+    "real-240": {
+      "place": "Piazza delle Erbe",
+      "city": "Verona"
+    }
+  }
+}

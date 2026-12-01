@@ -1,0 +1,1925 @@
+{
+  "verifiedOn": "2026-11-30",
+  "places": [
+    {
+      "id": "real-001",
+      "regionId": "1",
+      "subTagId": "4",
+      "city": "L'Aquila",
+      "place": "Basilica di Santa Maria di Collemaggio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_Santa_Maria_di_Collemaggio"
+    },
+    {
+      "id": "real-002",
+      "regionId": "1",
+      "subTagId": "4",
+      "city": "L'Aquila",
+      "place": "Basilica di San Bernardino",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_San_Bernardino"
+    },
+    {
+      "id": "real-003",
+      "regionId": "1",
+      "subTagId": "1",
+      "city": "L'Aquila",
+      "place": "Museo nazionale d'Abruzzo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_nazionale_d'Abruzzo"
+    },
+    {
+      "id": "real-004",
+      "regionId": "1",
+      "subTagId": "1",
+      "city": "L'Aquila",
+      "place": "MAXXI L'Aquila",
+      "sourceUrl": "https://it.wikipedia.org/wiki/MAXXI_L'Aquila"
+    },
+    {
+      "id": "real-005",
+      "regionId": "1",
+      "subTagId": "5",
+      "city": "Calascio",
+      "place": "Rocca Calascio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Rocca_Calascio"
+    },
+    {
+      "id": "real-006",
+      "regionId": "1",
+      "subTagId": "16",
+      "city": "Scanno e Villalago",
+      "place": "Lago di Scanno",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Lago_di_Scanno"
+    },
+    {
+      "id": "real-007",
+      "regionId": "1",
+      "subTagId": "18",
+      "city": "Borrello",
+      "place": "Cascate del Verde",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Riserva_naturale_guidata_Cascate_del_Verde"
+    },
+    {
+      "id": "real-008",
+      "regionId": "1",
+      "subTagId": "19",
+      "city": "Popoli Terme",
+      "place": "Riserva naturale Sorgenti del Pescara",
+      "sourceUrl": "https://www.riservasorgentidelpescara.it/"
+    },
+    {
+      "id": "real-009",
+      "regionId": "1",
+      "subTagId": "26",
+      "city": "L'Aquila",
+      "place": "Sorelle Nurzia – spaccio di Bazzano",
+      "sourceUrl": "https://sorellenurzia.com/contatti/"
+    },
+    {
+      "id": "real-010",
+      "regionId": "1",
+      "subTagId": "13",
+      "city": "Sulmona",
+      "place": "Confetti Pelino",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_dell'arte_e_della_tecnologia_confettiera"
+    },
+    {
+      "id": "real-011",
+      "regionId": "1",
+      "subTagId": "22",
+      "city": "L'Aquila",
+      "place": "Piazza del Duomo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_del_Duomo_(L'Aquila)"
+    },
+    {
+      "id": "real-012",
+      "regionId": "1",
+      "subTagId": "21",
+      "city": "Santo Stefano di Sessanio",
+      "place": "Santo Stefano di Sessanio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Santo_Stefano_di_Sessanio"
+    },
+    {
+      "id": "real-013",
+      "regionId": "2",
+      "subTagId": "4",
+      "city": "Matera",
+      "place": "Cattedrale di Matera",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cattedrale_di_Matera"
+    },
+    {
+      "id": "real-014",
+      "regionId": "2",
+      "subTagId": "1",
+      "city": "Matera",
+      "place": "Museo nazionale di Matera – Palazzo Lanfranchi",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Lanfranchi_(Matera)"
+    },
+    {
+      "id": "real-015",
+      "regionId": "2",
+      "subTagId": "3",
+      "city": "Venosa",
+      "place": "Parco archeologico di Venosa",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Venosa"
+    },
+    {
+      "id": "real-016",
+      "regionId": "2",
+      "subTagId": "5",
+      "city": "Melfi",
+      "place": "Castello di Melfi",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_di_Melfi"
+    },
+    {
+      "id": "real-017",
+      "regionId": "2",
+      "subTagId": "1",
+      "city": "Potenza",
+      "place": "Museo archeologico nazionale della Basilicata",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_nazionale_della_Basilicata"
+    },
+    {
+      "id": "real-018",
+      "regionId": "2",
+      "subTagId": "19",
+      "city": "Matera",
+      "place": "Parco della Murgia Materana",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_della_Murgia_Materana"
+    },
+    {
+      "id": "real-019",
+      "regionId": "2",
+      "subTagId": "19",
+      "city": "Pignola",
+      "place": "Riserva naturale Lago Pantano di Pignola",
+      "sourceUrl": "https://www.basilicataturistica.it/territori/pignola/"
+    },
+    {
+      "id": "real-020",
+      "regionId": "2",
+      "subTagId": "16",
+      "city": "Rionero in Vulture",
+      "place": "Laghi di Monticchio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Monticchio_(Basilicata)"
+    },
+    {
+      "id": "real-021",
+      "regionId": "2",
+      "subTagId": "8",
+      "city": "Matera",
+      "place": "Ristorante Vitantonio Lombardo",
+      "sourceUrl": "https://www.vlristorante.it/"
+    },
+    {
+      "id": "real-022",
+      "regionId": "2",
+      "subTagId": "13",
+      "city": "Matera",
+      "place": "Pasticceria Schiuma",
+      "sourceUrl": "https://www.tripadvisor.it/Restaurant_Review-g187772-d10733059-Reviews-Pasticceria_Schiuma-Matera_Province_of_Matera_Basilicata.html"
+    },
+    {
+      "id": "real-023",
+      "regionId": "2",
+      "subTagId": "22",
+      "city": "Matera",
+      "place": "Piazza Vittorio Veneto",
+      "sourceUrl": "https://www.italia.it/it/basilicata/matera/belvedere-luigi-guerricchio"
+    },
+    {
+      "id": "real-024",
+      "regionId": "2",
+      "subTagId": "20",
+      "city": "Matera",
+      "place": "Belvedere di Murgia Timone",
+      "sourceUrl": "https://www.italia.it/it/basilicata/il-parco-della-murgia-materana/murgia-timone"
+    },
+    {
+      "id": "real-025",
+      "regionId": "3",
+      "subTagId": "1",
+      "city": "Reggio Calabria",
+      "place": "Museo archeologico nazionale di Reggio Calabria",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_nazionale_di_Reggio_Calabria"
+    },
+    {
+      "id": "real-026",
+      "regionId": "3",
+      "subTagId": "5",
+      "city": "Reggio Calabria",
+      "place": "Castello Aragonese",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_aragonese_(Reggio_Calabria)"
+    },
+    {
+      "id": "real-027",
+      "regionId": "3",
+      "subTagId": "4",
+      "city": "Reggio Calabria",
+      "place": "Duomo di Reggio Calabria",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Duomo_di_Reggio_Calabria"
+    },
+    {
+      "id": "real-028",
+      "regionId": "3",
+      "subTagId": "1",
+      "city": "Reggio Calabria",
+      "place": "Pinacoteca civica di Reggio Calabria",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Pinacoteca_civica_di_Reggio_Calabria"
+    },
+    {
+      "id": "real-029",
+      "regionId": "3",
+      "subTagId": "1",
+      "city": "Reggio Calabria",
+      "place": "Museo del Bergamotto",
+      "sourceUrl": "https://cultura.gov.it/luogo/museo-del-bergamotto"
+    },
+    {
+      "id": "real-030",
+      "regionId": "3",
+      "subTagId": "14",
+      "city": "Reggio Calabria",
+      "place": "Villa comunale Umberto I",
+      "sourceUrl": "https://turismo.reggiocal.it/attivita-allaria-aperta/colline-e-parchi/villa-comunale-umberto-i"
+    },
+    {
+      "id": "real-031",
+      "regionId": "3",
+      "subTagId": "16",
+      "city": "Spezzano della Sila",
+      "place": "Lago Cecita",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Lago_Cecita"
+    },
+    {
+      "id": "real-032",
+      "regionId": "3",
+      "subTagId": "17",
+      "city": "Tropea",
+      "place": "Spiaggia della Rotonda",
+      "sourceUrl": "https://www.turismoincalabria.it/le-immagini-di-calabria.asp?immagine=spiaggia-della-rotonda-a-tropea"
+    },
+    {
+      "id": "real-033",
+      "regionId": "3",
+      "subTagId": "27",
+      "city": "Reggio Calabria",
+      "place": "Gelateria Cesare",
+      "sourceUrl": "https://www.gelateriedelterritorio.it/?gelato=87"
+    },
+    {
+      "id": "real-034",
+      "regionId": "3",
+      "subTagId": "13",
+      "city": "Reggio Calabria",
+      "place": "Pasticceria Cordon Bleu",
+      "sourceUrl": "https://cordonbleurc.it/"
+    },
+    {
+      "id": "real-035",
+      "regionId": "3",
+      "subTagId": "22",
+      "city": "Reggio Calabria",
+      "place": "Piazza Italia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Italia_(Reggio_Calabria)"
+    },
+    {
+      "id": "real-036",
+      "regionId": "3",
+      "subTagId": "21",
+      "city": "Scilla",
+      "place": "Chianalea",
+      "sourceUrl": "https://comune.scilla.rc.it/it/vivere/chianalea"
+    },
+    {
+      "id": "real-037",
+      "regionId": "4",
+      "subTagId": "1",
+      "city": "Napoli",
+      "place": "Museo archeologico nazionale di Napoli",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_nazionale_di_Napoli"
+    },
+    {
+      "id": "real-038",
+      "regionId": "4",
+      "subTagId": "1",
+      "city": "Napoli",
+      "place": "Museo Cappella Sansevero",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cappella_Sansevero"
+    },
+    {
+      "id": "real-039",
+      "regionId": "4",
+      "subTagId": "5",
+      "city": "Napoli",
+      "place": "Castel Nuovo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Maschio_Angioino"
+    },
+    {
+      "id": "real-040",
+      "regionId": "4",
+      "subTagId": "7",
+      "city": "Napoli",
+      "place": "Palazzo Reale di Napoli",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Reale_(Napoli)"
+    },
+    {
+      "id": "real-041",
+      "regionId": "4",
+      "subTagId": "4",
+      "city": "Napoli",
+      "place": "Duomo di Napoli",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Duomo_di_Napoli"
+    },
+    {
+      "id": "real-042",
+      "regionId": "4",
+      "subTagId": "14",
+      "city": "Napoli",
+      "place": "Real Bosco di Capodimonte",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Bosco_di_Capodimonte"
+    },
+    {
+      "id": "real-043",
+      "regionId": "4",
+      "subTagId": "14",
+      "city": "Napoli",
+      "place": "Parco Virgiliano",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_Virgiliano_(Napoli)"
+    },
+    {
+      "id": "real-044",
+      "regionId": "4",
+      "subTagId": "14",
+      "city": "Napoli",
+      "place": "Orto botanico di Napoli",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Orto_botanico_di_Napoli"
+    },
+    {
+      "id": "real-045",
+      "regionId": "4",
+      "subTagId": "12",
+      "city": "Napoli",
+      "place": "Gran Caffè Gambrinus",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Caff%C3%A8_Gambrinus"
+    },
+    {
+      "id": "real-046",
+      "regionId": "4",
+      "subTagId": "9",
+      "city": "Napoli",
+      "place": "Antica Pizzeria da Michele",
+      "sourceUrl": "https://www.damichele.net/"
+    },
+    {
+      "id": "real-047",
+      "regionId": "4",
+      "subTagId": "22",
+      "city": "Napoli",
+      "place": "Piazza del Plebiscito",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_del_Plebiscito"
+    },
+    {
+      "id": "real-048",
+      "regionId": "4",
+      "subTagId": "22",
+      "city": "Napoli",
+      "place": "Piazza Dante",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Dante_(Napoli)"
+    },
+    {
+      "id": "real-049",
+      "regionId": "5",
+      "subTagId": "1",
+      "city": "Bologna",
+      "place": "Museo civico archeologico di Bologna",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_civico_archeologico_(Bologna)"
+    },
+    {
+      "id": "real-050",
+      "regionId": "5",
+      "subTagId": "7",
+      "city": "Bologna",
+      "place": "Archiginnasio di Bologna",
+      "sourceUrl": "https://www.archiginnasio.it/objects/accesso"
+    },
+    {
+      "id": "real-051",
+      "regionId": "5",
+      "subTagId": "4",
+      "city": "Bologna",
+      "place": "Basilica di San Petronio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_San_Petronio"
+    },
+    {
+      "id": "real-052",
+      "regionId": "5",
+      "subTagId": "2",
+      "city": "Bologna",
+      "place": "Le Due Torri",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Torri_di_Bologna"
+    },
+    {
+      "id": "real-053",
+      "regionId": "5",
+      "subTagId": "1",
+      "city": "Bologna",
+      "place": "Pinacoteca nazionale di Bologna",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Pinacoteca_nazionale_di_Bologna"
+    },
+    {
+      "id": "real-054",
+      "regionId": "5",
+      "subTagId": "14",
+      "city": "Bologna",
+      "place": "Giardini Margherita",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Giardini_Margherita"
+    },
+    {
+      "id": "real-055",
+      "regionId": "5",
+      "subTagId": "14",
+      "city": "Bologna",
+      "place": "Parco della Montagnola",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Giardino_della_Montagnola"
+    },
+    {
+      "id": "real-056",
+      "regionId": "5",
+      "subTagId": "14",
+      "city": "Bologna",
+      "place": "Parco di Villa Ghigi",
+      "sourceUrl": "https://www.bolognawelcome.com/it/luoghi/parchi-e-giardini/parco-di-villa-ghigi"
+    },
+    {
+      "id": "real-057",
+      "regionId": "5",
+      "subTagId": "9",
+      "city": "Bologna",
+      "place": "Osteria del Sole",
+      "sourceUrl": "https://osteriadelsole.it/"
+    },
+    {
+      "id": "real-058",
+      "regionId": "5",
+      "subTagId": "26",
+      "city": "Bologna",
+      "place": "Tamburini",
+      "sourceUrl": "https://www.tamburini.com/"
+    },
+    {
+      "id": "real-059",
+      "regionId": "5",
+      "subTagId": "22",
+      "city": "Bologna",
+      "place": "Piazza Maggiore",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Maggiore"
+    },
+    {
+      "id": "real-060",
+      "regionId": "5",
+      "subTagId": "23",
+      "city": "Bologna",
+      "place": "Mercato di Mezzo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Mercato_di_Mezzo"
+    },
+    {
+      "id": "real-061",
+      "regionId": "6",
+      "subTagId": "5",
+      "city": "Trieste",
+      "place": "Castello di Miramare",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_di_Miramare"
+    },
+    {
+      "id": "real-062",
+      "regionId": "6",
+      "subTagId": "1",
+      "city": "Trieste",
+      "place": "Museo Revoltella",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_Revoltella"
+    },
+    {
+      "id": "real-063",
+      "regionId": "6",
+      "subTagId": "5",
+      "city": "Trieste",
+      "place": "Castello di San Giusto",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_di_San_Giusto"
+    },
+    {
+      "id": "real-064",
+      "regionId": "6",
+      "subTagId": "4",
+      "city": "Trieste",
+      "place": "Cattedrale di San Giusto",
+      "sourceUrl": "https://www.turismofvg.it/monumenti-religiosi/cattedrale-di-san-giusto?LangSetCMS=it"
+    },
+    {
+      "id": "real-065",
+      "regionId": "6",
+      "subTagId": "3",
+      "city": "Trieste",
+      "place": "Teatro romano di Trieste",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Teatro_romano_di_Trieste"
+    },
+    {
+      "id": "real-066",
+      "regionId": "6",
+      "subTagId": "25",
+      "city": "Sgonico",
+      "place": "Grotta Gigante",
+      "sourceUrl": "https://www.grottagigante.it/"
+    },
+    {
+      "id": "real-067",
+      "regionId": "6",
+      "subTagId": "19",
+      "city": "San Dorligo della Valle",
+      "place": "Riserva naturale della Val Rosandra",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Val_Rosandra"
+    },
+    {
+      "id": "real-068",
+      "regionId": "6",
+      "subTagId": "14",
+      "city": "Sgonico",
+      "place": "Giardino botanico Carsiana",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Giardino_botanico_Carsiana"
+    },
+    {
+      "id": "real-069",
+      "regionId": "6",
+      "subTagId": "12",
+      "city": "Trieste",
+      "place": "Antico Caffè San Marco",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Caff%C3%A8_San_Marco"
+    },
+    {
+      "id": "real-070",
+      "regionId": "6",
+      "subTagId": "9",
+      "city": "Trieste",
+      "place": "Buffet da Pepi",
+      "sourceUrl": "https://www.buffetdapepi1897.it/"
+    },
+    {
+      "id": "real-071",
+      "regionId": "6",
+      "subTagId": "22",
+      "city": "Trieste",
+      "place": "Piazza Unità d'Italia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Unit%C3%A0_d'Italia"
+    },
+    {
+      "id": "real-072",
+      "regionId": "6",
+      "subTagId": "22",
+      "city": "Trieste",
+      "place": "Piazza della Borsa",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_della_Borsa_(Trieste)"
+    },
+    {
+      "id": "real-073",
+      "regionId": "7",
+      "subTagId": "3",
+      "city": "Roma",
+      "place": "Colosseo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Colosseo"
+    },
+    {
+      "id": "real-074",
+      "regionId": "7",
+      "subTagId": "4",
+      "city": "Roma",
+      "place": "Pantheon",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Pantheon_(Roma)"
+    },
+    {
+      "id": "real-075",
+      "regionId": "7",
+      "subTagId": "1",
+      "city": "Roma",
+      "place": "Musei Capitolini",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Musei_Capitolini"
+    },
+    {
+      "id": "real-076",
+      "regionId": "7",
+      "subTagId": "5",
+      "city": "Roma",
+      "place": "Castel Sant'Angelo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castel_Sant'Angelo"
+    },
+    {
+      "id": "real-077",
+      "regionId": "7",
+      "subTagId": "4",
+      "city": "Roma",
+      "place": "Basilica di San Giovanni in Laterano",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_San_Giovanni_in_Laterano"
+    },
+    {
+      "id": "real-078",
+      "regionId": "7",
+      "subTagId": "14",
+      "city": "Roma",
+      "place": "Villa Borghese",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Villa_Borghese"
+    },
+    {
+      "id": "real-079",
+      "regionId": "7",
+      "subTagId": "14",
+      "city": "Roma",
+      "place": "Parco degli Acquedotti",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_degli_Acquedotti"
+    },
+    {
+      "id": "real-080",
+      "regionId": "7",
+      "subTagId": "14",
+      "city": "Roma",
+      "place": "Orto botanico di Roma",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Orto_botanico_di_Roma"
+    },
+    {
+      "id": "real-081",
+      "regionId": "7",
+      "subTagId": "12",
+      "city": "Roma",
+      "place": "Sant'Eustachio Il Caffè",
+      "sourceUrl": "https://caffesanteustachio.com/contatta-caffe-santeustachio/"
+    },
+    {
+      "id": "real-082",
+      "regionId": "7",
+      "subTagId": "12",
+      "city": "Roma",
+      "place": "La Casa del Caffè Tazza d'Oro",
+      "sourceUrl": "https://www.tazzadorocoffeeshop.com/"
+    },
+    {
+      "id": "real-083",
+      "regionId": "7",
+      "subTagId": "22",
+      "city": "Roma",
+      "place": "Piazza Navona",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Navona"
+    },
+    {
+      "id": "real-084",
+      "regionId": "7",
+      "subTagId": "23",
+      "city": "Roma",
+      "place": "Mercato di Campo de' Fiori",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Campo_de'_Fiori"
+    },
+    {
+      "id": "real-085",
+      "regionId": "8",
+      "subTagId": "7",
+      "city": "Genova",
+      "place": "Palazzo Ducale",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Ducale_(Genova)"
+    },
+    {
+      "id": "real-086",
+      "regionId": "8",
+      "subTagId": "1",
+      "city": "Genova",
+      "place": "Musei di Strada Nuova",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Musei_di_Strada_Nuova"
+    },
+    {
+      "id": "real-087",
+      "regionId": "8",
+      "subTagId": "7",
+      "city": "Genova",
+      "place": "Palazzo Reale",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Reale_(Genova)"
+    },
+    {
+      "id": "real-088",
+      "regionId": "8",
+      "subTagId": "1",
+      "city": "Genova",
+      "place": "Galata Museo del Mare",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Galata_%E2%88%92_Museo_del_mare"
+    },
+    {
+      "id": "real-089",
+      "regionId": "8",
+      "subTagId": "4",
+      "city": "Genova",
+      "place": "Cattedrale di San Lorenzo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cattedrale_di_San_Lorenzo_(Genova)"
+    },
+    {
+      "id": "real-090",
+      "regionId": "8",
+      "subTagId": "14",
+      "city": "Genova",
+      "place": "Parchi di Nervi",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parchi_di_Nervi"
+    },
+    {
+      "id": "real-091",
+      "regionId": "8",
+      "subTagId": "14",
+      "city": "Genova",
+      "place": "Villa Durazzo-Pallavicini",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Villa_Durazzo-Pallavicini"
+    },
+    {
+      "id": "real-092",
+      "regionId": "8",
+      "subTagId": "14",
+      "city": "Genova",
+      "place": "Villetta Di Negro",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Villetta_Di_Negro"
+    },
+    {
+      "id": "real-093",
+      "regionId": "8",
+      "subTagId": "13",
+      "city": "Genova",
+      "place": "Pietro Romanengo fu Stefano",
+      "sourceUrl": "https://romanengo.com/"
+    },
+    {
+      "id": "real-094",
+      "regionId": "8",
+      "subTagId": "13",
+      "city": "Genova",
+      "place": "Pasticceria Mangini",
+      "sourceUrl": "https://www.botteghestorichegenova.it/it/le-botteghe/caffe-confetteria-e-pasticceria-mangini/"
+    },
+    {
+      "id": "real-095",
+      "regionId": "8",
+      "subTagId": "22",
+      "city": "Genova",
+      "place": "Piazza De Ferrari",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_De_Ferrari"
+    },
+    {
+      "id": "real-096",
+      "regionId": "8",
+      "subTagId": "21",
+      "city": "Genova",
+      "place": "Boccadasse",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Boccadasse"
+    },
+    {
+      "id": "real-097",
+      "regionId": "9",
+      "subTagId": "4",
+      "city": "Milano",
+      "place": "Duomo di Milano",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Duomo_di_Milano"
+    },
+    {
+      "id": "real-098",
+      "regionId": "9",
+      "subTagId": "1",
+      "city": "Milano",
+      "place": "Pinacoteca di Brera",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Pinacoteca_di_Brera"
+    },
+    {
+      "id": "real-099",
+      "regionId": "9",
+      "subTagId": "5",
+      "city": "Milano",
+      "place": "Castello Sforzesco",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_Sforzesco"
+    },
+    {
+      "id": "real-100",
+      "regionId": "9",
+      "subTagId": "1",
+      "city": "Milano",
+      "place": "Museo nazionale scienza e tecnologia Leonardo da Vinci",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_nazionale_della_scienza_e_della_tecnologia_Leonardo_da_Vinci"
+    },
+    {
+      "id": "real-101",
+      "regionId": "9",
+      "subTagId": "6",
+      "city": "Milano",
+      "place": "Teatro alla Scala",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Teatro_alla_Scala"
+    },
+    {
+      "id": "real-102",
+      "regionId": "9",
+      "subTagId": "14",
+      "city": "Milano",
+      "place": "Parco Sempione",
+      "sourceUrl": "https://www.comune.milano.it/en/argomenti/ambiente-e-animali/parchi-e-aree-verdi-attrezzate-a-milano/parco-sempione"
+    },
+    {
+      "id": "real-103",
+      "regionId": "9",
+      "subTagId": "14",
+      "city": "Milano",
+      "place": "Giardini pubblici Indro Montanelli",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Giardini_pubblici_Indro_Montanelli"
+    },
+    {
+      "id": "real-104",
+      "regionId": "9",
+      "subTagId": "14",
+      "city": "Milano",
+      "place": "Orto botanico di Brera",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Orto_botanico_di_Brera"
+    },
+    {
+      "id": "real-105",
+      "regionId": "9",
+      "subTagId": "13",
+      "city": "Milano",
+      "place": "Marchesi 1824 – Santa Maria alla Porta",
+      "sourceUrl": "https://www.marchesi1824.com/content/dam/marchesi/docs/catalogues/Catalogo-Natale-Corporate-2025-ITA.pdf"
+    },
+    {
+      "id": "real-106",
+      "regionId": "9",
+      "subTagId": "11",
+      "city": "Milano",
+      "place": "Luini",
+      "sourceUrl": "https://www.luini.it/"
+    },
+    {
+      "id": "real-107",
+      "regionId": "9",
+      "subTagId": "22",
+      "city": "Milano",
+      "place": "Piazza del Duomo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_del_Duomo_(Milano)"
+    },
+    {
+      "id": "real-108",
+      "regionId": "9",
+      "subTagId": "22",
+      "city": "Milano",
+      "place": "Piazza Gae Aulenti",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Gae_Aulenti"
+    },
+    {
+      "id": "real-109",
+      "regionId": "10",
+      "subTagId": "1",
+      "city": "Urbino",
+      "place": "Palazzo Ducale",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Ducale_(Urbino)"
+    },
+    {
+      "id": "real-110",
+      "regionId": "10",
+      "subTagId": "4",
+      "city": "Ancona",
+      "place": "Cattedrale di San Ciriaco",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Duomo_di_Ancona"
+    },
+    {
+      "id": "real-111",
+      "regionId": "10",
+      "subTagId": "1",
+      "city": "Ancona",
+      "place": "Museo archeologico nazionale delle Marche",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_nazionale_delle_Marche"
+    },
+    {
+      "id": "real-112",
+      "regionId": "10",
+      "subTagId": "6",
+      "city": "Ancona",
+      "place": "Teatro delle Muse",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Teatro_delle_Muse"
+    },
+    {
+      "id": "real-113",
+      "regionId": "10",
+      "subTagId": "7",
+      "city": "Ancona",
+      "place": "Loggia dei Mercanti",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Loggia_dei_Mercanti_(Ancona)"
+    },
+    {
+      "id": "real-114",
+      "regionId": "10",
+      "subTagId": "14",
+      "city": "Ancona",
+      "place": "Parco del Cardeto",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_del_Cardeto"
+    },
+    {
+      "id": "real-115",
+      "regionId": "10",
+      "subTagId": "17",
+      "city": "Ancona",
+      "place": "Spiaggia di Mezzavalle",
+      "sourceUrl": "https://anconatourism.it/mare-sport-e-natura/mezzavalle/"
+    },
+    {
+      "id": "real-116",
+      "regionId": "10",
+      "subTagId": "25",
+      "city": "Genga",
+      "place": "Grotte di Frasassi",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Grotte_di_Frasassi"
+    },
+    {
+      "id": "real-117",
+      "regionId": "10",
+      "subTagId": "12",
+      "city": "Ascoli Piceno",
+      "place": "Caffè Meletti",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Caff%C3%A8_Meletti"
+    },
+    {
+      "id": "real-118",
+      "regionId": "10",
+      "subTagId": "8",
+      "city": "Senigallia",
+      "place": "Ristorante Uliassi",
+      "sourceUrl": "https://uliassi.com/contatti/"
+    },
+    {
+      "id": "real-119",
+      "regionId": "10",
+      "subTagId": "22",
+      "city": "Ascoli Piceno",
+      "place": "Piazza del Popolo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_del_Popolo_(Ascoli_Piceno)"
+    },
+    {
+      "id": "real-120",
+      "regionId": "10",
+      "subTagId": "22",
+      "city": "Urbino",
+      "place": "Piazza Duca Federico",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Urbino"
+    },
+    {
+      "id": "real-121",
+      "regionId": "11",
+      "subTagId": "5",
+      "city": "Campobasso",
+      "place": "Castello Monforte",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_Monforte"
+    },
+    {
+      "id": "real-122",
+      "regionId": "11",
+      "subTagId": "4",
+      "city": "Campobasso",
+      "place": "Chiesa di San Giorgio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Chiesa_di_San_Giorgio_(Campobasso)"
+    },
+    {
+      "id": "real-123",
+      "regionId": "11",
+      "subTagId": "1",
+      "city": "Campobasso",
+      "place": "Museo sannitico",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_nazionale_di_Campobasso"
+    },
+    {
+      "id": "real-124",
+      "regionId": "11",
+      "subTagId": "1",
+      "city": "Isernia",
+      "place": "Museo nazionale del Paleolitico",
+      "sourceUrl": "https://museimolise.cultura.gov.it/luoghi/museo-nazionale-del-paleolitico-di-isernia/"
+    },
+    {
+      "id": "real-125",
+      "regionId": "11",
+      "subTagId": "1",
+      "city": "Agnone",
+      "place": "Museo storico della campana Giovanni Paolo II",
+      "sourceUrl": "https://museocampanemarinelli.it/scopri-il-museo/"
+    },
+    {
+      "id": "real-126",
+      "regionId": "11",
+      "subTagId": "19",
+      "city": "Vastogirardi",
+      "place": "Riserva naturale Montedimezzo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Riserva_naturale_Montedimezzo"
+    },
+    {
+      "id": "real-127",
+      "regionId": "11",
+      "subTagId": "16",
+      "city": "Castel San Vincenzo",
+      "place": "Lago di Castel San Vincenzo",
+      "sourceUrl": "https://www.visitmolise.eu/attrazione/-/d/dms/1554154/lago-di-castel-san-vincenzo"
+    },
+    {
+      "id": "real-128",
+      "regionId": "11",
+      "subTagId": "14",
+      "city": "Campobasso",
+      "place": "Villa De Capoa",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Villa_De_Capoa"
+    },
+    {
+      "id": "real-129",
+      "regionId": "11",
+      "subTagId": "13",
+      "city": "Campobasso",
+      "place": "Pasticceria Iannetta",
+      "sourceUrl": "https://www.pasticceriaiannetta.com/"
+    },
+    {
+      "id": "real-130",
+      "regionId": "11",
+      "subTagId": "26",
+      "city": "Agnone",
+      "place": "Caseificio Di Nucci",
+      "sourceUrl": "https://www.caseificiodinucci.it/punti-vendita/"
+    },
+    {
+      "id": "real-131",
+      "regionId": "11",
+      "subTagId": "22",
+      "city": "Isernia",
+      "place": "Piazza Celestino V",
+      "sourceUrl": "https://discoverisernia.com/chiese/isernia-chiesa-immacolata-concezione/"
+    },
+    {
+      "id": "real-132",
+      "regionId": "11",
+      "subTagId": "3",
+      "city": "Sepino",
+      "place": "Area archeologica di Altilia – Saepinum",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Saepinum"
+    },
+    {
+      "id": "real-133",
+      "regionId": "12",
+      "subTagId": "1",
+      "city": "Torino",
+      "place": "Museo Egizio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_egizio_(Torino)"
+    },
+    {
+      "id": "real-134",
+      "regionId": "12",
+      "subTagId": "1",
+      "city": "Torino",
+      "place": "Museo nazionale del cinema",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_nazionale_del_cinema"
+    },
+    {
+      "id": "real-135",
+      "regionId": "12",
+      "subTagId": "1",
+      "city": "Torino",
+      "place": "Musei Reali di Torino",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Musei_Reali_(Torino)"
+    },
+    {
+      "id": "real-136",
+      "regionId": "12",
+      "subTagId": "7",
+      "city": "Torino",
+      "place": "Palazzo Madama",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Madama_e_Casaforte_degli_Acaja"
+    },
+    {
+      "id": "real-137",
+      "regionId": "12",
+      "subTagId": "4",
+      "city": "Torino",
+      "place": "Basilica di Superga",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_Superga"
+    },
+    {
+      "id": "real-138",
+      "regionId": "12",
+      "subTagId": "14",
+      "city": "Torino",
+      "place": "Parco del Valentino",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_del_Valentino"
+    },
+    {
+      "id": "real-139",
+      "regionId": "12",
+      "subTagId": "14",
+      "city": "Torino",
+      "place": "Giardini Reali",
+      "sourceUrl": "https://museireali.cultura.gov.it/giardini-reali/"
+    },
+    {
+      "id": "real-140",
+      "regionId": "12",
+      "subTagId": "14",
+      "city": "Torino",
+      "place": "Parco della Pellerina",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_della_Pellerina"
+    },
+    {
+      "id": "real-141",
+      "regionId": "12",
+      "subTagId": "12",
+      "city": "Torino",
+      "place": "Caffè Al Bicerin",
+      "sourceUrl": "https://bicerin.it/dove-siamo/"
+    },
+    {
+      "id": "real-142",
+      "regionId": "12",
+      "subTagId": "12",
+      "city": "Torino",
+      "place": "Caffè San Carlo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Caff%C3%A8_San_Carlo"
+    },
+    {
+      "id": "real-143",
+      "regionId": "12",
+      "subTagId": "22",
+      "city": "Torino",
+      "place": "Piazza San Carlo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_San_Carlo"
+    },
+    {
+      "id": "real-144",
+      "regionId": "12",
+      "subTagId": "23",
+      "city": "Torino",
+      "place": "Mercato di Porta Palazzo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Porta_Palazzo"
+    },
+    {
+      "id": "real-145",
+      "regionId": "13",
+      "subTagId": "4",
+      "city": "Bari",
+      "place": "Basilica di San Nicola",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_San_Nicola"
+    },
+    {
+      "id": "real-146",
+      "regionId": "13",
+      "subTagId": "5",
+      "city": "Bari",
+      "place": "Castello Svevo di Bari",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_normanno-svevo_(Bari)"
+    },
+    {
+      "id": "real-147",
+      "regionId": "13",
+      "subTagId": "4",
+      "city": "Bari",
+      "place": "Cattedrale di San Sabino",
+      "sourceUrl": "https://catalogo.beniculturali.it/approfondimento/puglia-provincia-bari/cattedrale-bari"
+    },
+    {
+      "id": "real-148",
+      "regionId": "13",
+      "subTagId": "5",
+      "city": "Lecce",
+      "place": "Castello Carlo V",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_di_Lecce"
+    },
+    {
+      "id": "real-149",
+      "regionId": "13",
+      "subTagId": "3",
+      "city": "Lecce",
+      "place": "Teatro romano di Lecce",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Teatro_romano_di_Lecce"
+    },
+    {
+      "id": "real-150",
+      "regionId": "13",
+      "subTagId": "19",
+      "city": "Lecce",
+      "place": "Parco naturale regionale Bosco e Paludi di Rauccio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_naturale_regionale_Bosco_e_Paludi_di_Rauccio"
+    },
+    {
+      "id": "real-151",
+      "regionId": "13",
+      "subTagId": "14",
+      "city": "Bari",
+      "place": "Orto botanico dell'Università di Bari",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Orto_botanico_dell'Universit%C3%A0_di_Bari"
+    },
+    {
+      "id": "real-152",
+      "regionId": "13",
+      "subTagId": "17",
+      "city": "Otranto",
+      "place": "Baia dei Turchi",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Baia_dei_Turchi"
+    },
+    {
+      "id": "real-153",
+      "regionId": "13",
+      "subTagId": "12",
+      "city": "Lecce",
+      "place": "Caffè Alvino",
+      "sourceUrl": "https://visitlecce.eu/it/luogo/caffe-alvino-le-dolci-fantasie"
+    },
+    {
+      "id": "real-154",
+      "regionId": "13",
+      "subTagId": "13",
+      "city": "Galatina",
+      "place": "Pasticceria Ascalone",
+      "sourceUrl": "https://www.unioncamere.gov.it/imprese-storiche/pasticceria-andrea-ascalone"
+    },
+    {
+      "id": "real-155",
+      "regionId": "13",
+      "subTagId": "22",
+      "city": "Lecce",
+      "place": "Piazza del Duomo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_del_Duomo_(Lecce)"
+    },
+    {
+      "id": "real-156",
+      "regionId": "13",
+      "subTagId": "22",
+      "city": "Bari",
+      "place": "Piazza Mercantile",
+      "sourceUrl": "https://interregaismart.regione.puglia.it/en/-/piazza-mercantile-luoghi-di-intrattenimento-1"
+    },
+    {
+      "id": "real-157",
+      "regionId": "14",
+      "subTagId": "1",
+      "city": "Cagliari",
+      "place": "Museo archeologico nazionale di Cagliari",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_nazionale_di_Cagliari"
+    },
+    {
+      "id": "real-158",
+      "regionId": "14",
+      "subTagId": "2",
+      "city": "Cagliari",
+      "place": "Bastione di Saint Remy",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Bastione_San_Remy"
+    },
+    {
+      "id": "real-159",
+      "regionId": "14",
+      "subTagId": "4",
+      "city": "Cagliari",
+      "place": "Cattedrale di Santa Maria",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cattedrale_di_Santa_Maria_(Cagliari)"
+    },
+    {
+      "id": "real-160",
+      "regionId": "14",
+      "subTagId": "3",
+      "city": "Cagliari",
+      "place": "Anfiteatro romano di Cagliari",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Anfiteatro_romano_di_Cagliari"
+    },
+    {
+      "id": "real-161",
+      "regionId": "14",
+      "subTagId": "7",
+      "city": "Cagliari",
+      "place": "Palazzo Regio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Regio_(Cagliari)"
+    },
+    {
+      "id": "real-162",
+      "regionId": "14",
+      "subTagId": "19",
+      "city": "Cagliari, Quartu Sant'Elena, Quartucciu e Selargius",
+      "place": "Parco naturale regionale Molentargius-Saline",
+      "sourceUrl": "https://www.comune.cagliari.it/portale/page/it/parco_molentargius__saline?contentId=LGO12351"
+    },
+    {
+      "id": "real-163",
+      "regionId": "14",
+      "subTagId": "17",
+      "city": "Cagliari",
+      "place": "Spiaggia del Poetto",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Poetto"
+    },
+    {
+      "id": "real-164",
+      "regionId": "14",
+      "subTagId": "14",
+      "city": "Cagliari",
+      "place": "Orto botanico di Cagliari",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Orto_botanico_di_Cagliari"
+    },
+    {
+      "id": "real-165",
+      "regionId": "14",
+      "subTagId": "12",
+      "city": "Cagliari",
+      "place": "Antico Caffè 1855",
+      "sourceUrl": "https://anticocaffe1855.it/"
+    },
+    {
+      "id": "real-166",
+      "regionId": "14",
+      "subTagId": "13",
+      "city": "Cagliari",
+      "place": "Pasticceria Tramer",
+      "sourceUrl": "https://www.unioncamere.gov.it/imprese-storiche/dulcispasticceria-srl?page=contact"
+    },
+    {
+      "id": "real-167",
+      "regionId": "14",
+      "subTagId": "22",
+      "city": "Cagliari",
+      "place": "Piazza Yenne",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Yenne"
+    },
+    {
+      "id": "real-168",
+      "regionId": "14",
+      "subTagId": "23",
+      "city": "Cagliari",
+      "place": "Mercato civico di San Benedetto – Piazza Nazzari",
+      "sourceUrl": "https://cagliariturismo.comune.cagliari.it/it/vivicagliari/mercato-civico-di-san-benedetto-piazza-nazzari"
+    },
+    {
+      "id": "real-169",
+      "regionId": "15",
+      "subTagId": "7",
+      "city": "Palermo",
+      "place": "Palazzo dei Normanni",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_dei_Normanni"
+    },
+    {
+      "id": "real-170",
+      "regionId": "15",
+      "subTagId": "4",
+      "city": "Palermo",
+      "place": "Cattedrale di Palermo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cattedrale_di_Palermo"
+    },
+    {
+      "id": "real-171",
+      "regionId": "15",
+      "subTagId": "6",
+      "city": "Palermo",
+      "place": "Teatro Massimo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Teatro_Massimo_Vittorio_Emanuele"
+    },
+    {
+      "id": "real-172",
+      "regionId": "15",
+      "subTagId": "1",
+      "city": "Palermo",
+      "place": "Museo archeologico regionale Antonino Salinas",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_regionale_Antonino_Salinas"
+    },
+    {
+      "id": "real-173",
+      "regionId": "15",
+      "subTagId": "3",
+      "city": "Palermo",
+      "place": "Catacombe dei Cappuccini",
+      "sourceUrl": "https://cultura.gov.it/luogo/catacombe-dei-cappuccini"
+    },
+    {
+      "id": "real-174",
+      "regionId": "15",
+      "subTagId": "14",
+      "city": "Palermo",
+      "place": "Orto botanico di Palermo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Orto_botanico_di_Palermo"
+    },
+    {
+      "id": "real-175",
+      "regionId": "15",
+      "subTagId": "14",
+      "city": "Palermo",
+      "place": "Parco della Favorita",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_della_Favorita"
+    },
+    {
+      "id": "real-176",
+      "regionId": "15",
+      "subTagId": "17",
+      "city": "Palermo",
+      "place": "Spiaggia di Mondello",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Mondello"
+    },
+    {
+      "id": "real-177",
+      "regionId": "15",
+      "subTagId": "9",
+      "city": "Palermo",
+      "place": "Antica Focacceria San Francesco",
+      "sourceUrl": "https://www.italia.it/it/sicilia/palermo/antica-focacceria-san-francesco"
+    },
+    {
+      "id": "real-178",
+      "regionId": "15",
+      "subTagId": "13",
+      "city": "Palermo",
+      "place": "Pasticceria Cappello",
+      "sourceUrl": "https://www.pasticceriacappello.it/"
+    },
+    {
+      "id": "real-179",
+      "regionId": "15",
+      "subTagId": "23",
+      "city": "Palermo",
+      "place": "Mercato di Ballarò",
+      "sourceUrl": "https://www.comune.palermo.it/novita/istituzione-e-regolamentazione-area-pedonale-mercato-storico-a-ballar-emessa-ordinanza/"
+    },
+    {
+      "id": "real-180",
+      "regionId": "15",
+      "subTagId": "22",
+      "city": "Palermo",
+      "place": "Quattro Canti",
+      "sourceUrl": "https://www.italia.it/en/sicily/palermo/piazza-villena-quattro-canti"
+    },
+    {
+      "id": "real-181",
+      "regionId": "16",
+      "subTagId": "1",
+      "city": "Firenze",
+      "place": "Gallerie degli Uffizi",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Galleria_degli_Uffizi"
+    },
+    {
+      "id": "real-182",
+      "regionId": "16",
+      "subTagId": "1",
+      "city": "Firenze",
+      "place": "Galleria dell'Accademia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Galleria_dell'Accademia"
+    },
+    {
+      "id": "real-183",
+      "regionId": "16",
+      "subTagId": "4",
+      "city": "Firenze",
+      "place": "Cattedrale di Santa Maria del Fiore",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cattedrale_di_Santa_Maria_del_Fiore"
+    },
+    {
+      "id": "real-184",
+      "regionId": "16",
+      "subTagId": "7",
+      "city": "Firenze",
+      "place": "Palazzo Vecchio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Vecchio"
+    },
+    {
+      "id": "real-185",
+      "regionId": "16",
+      "subTagId": "4",
+      "city": "Firenze",
+      "place": "Basilica di Santa Croce",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_Santa_Croce"
+    },
+    {
+      "id": "real-186",
+      "regionId": "16",
+      "subTagId": "14",
+      "city": "Firenze",
+      "place": "Giardino di Boboli",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Giardino_di_Boboli"
+    },
+    {
+      "id": "real-187",
+      "regionId": "16",
+      "subTagId": "14",
+      "city": "Firenze",
+      "place": "Giardino Bardini",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Giardino_Bardini"
+    },
+    {
+      "id": "real-188",
+      "regionId": "16",
+      "subTagId": "14",
+      "city": "Firenze",
+      "place": "Giardino delle Rose",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Giardino_delle_Rose"
+    },
+    {
+      "id": "real-189",
+      "regionId": "16",
+      "subTagId": "12",
+      "city": "Firenze",
+      "place": "Caffè Gilli",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Caff%C3%A8_Gilli"
+    },
+    {
+      "id": "real-190",
+      "regionId": "16",
+      "subTagId": "11",
+      "city": "Firenze",
+      "place": "All'Antico Vinaio – Via dei Neri",
+      "sourceUrl": "https://www.allanticovinaio.com/"
+    },
+    {
+      "id": "real-191",
+      "regionId": "16",
+      "subTagId": "20",
+      "city": "Firenze",
+      "place": "Piazzale Michelangelo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazzale_Michelangelo"
+    },
+    {
+      "id": "real-192",
+      "regionId": "16",
+      "subTagId": "23",
+      "city": "Firenze",
+      "place": "Mercato Centrale",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Mercato_Centrale_(Firenze)"
+    },
+    {
+      "id": "real-193",
+      "regionId": "17",
+      "subTagId": "1",
+      "city": "Trento",
+      "place": "MUSE",
+      "sourceUrl": "https://it.wikipedia.org/wiki/MUSE_(museo)"
+    },
+    {
+      "id": "real-194",
+      "regionId": "17",
+      "subTagId": "5",
+      "city": "Trento",
+      "place": "Castello del Buonconsiglio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_del_Buonconsiglio"
+    },
+    {
+      "id": "real-195",
+      "regionId": "17",
+      "subTagId": "4",
+      "city": "Trento",
+      "place": "Cattedrale di San Vigilio",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Duomo_di_Trento"
+    },
+    {
+      "id": "real-196",
+      "regionId": "17",
+      "subTagId": "1",
+      "city": "Bolzano",
+      "place": "Museo archeologico dell'Alto Adige",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Museo_archeologico_dell'Alto_Adige"
+    },
+    {
+      "id": "real-197",
+      "regionId": "17",
+      "subTagId": "5",
+      "city": "Renon",
+      "place": "Castel Roncolo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castel_Roncolo"
+    },
+    {
+      "id": "real-198",
+      "regionId": "17",
+      "subTagId": "14",
+      "city": "Trento",
+      "place": "Giardino botanico alpino Viote",
+      "sourceUrl": "https://www.muse.it/home/scopri-il-museo/il-muse-sul-territorio/giardino-botanico-alpino/"
+    },
+    {
+      "id": "real-199",
+      "regionId": "17",
+      "subTagId": "16",
+      "city": "Nova Levante",
+      "place": "Lago di Carezza",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Lago_di_Carezza"
+    },
+    {
+      "id": "real-200",
+      "regionId": "17",
+      "subTagId": "16",
+      "city": "Ville d'Anaunia",
+      "place": "Lago di Tovel",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Lago_di_Tovel"
+    },
+    {
+      "id": "real-201",
+      "regionId": "17",
+      "subTagId": "13",
+      "city": "Trento",
+      "place": "Dolcemente Marzari",
+      "sourceUrl": "https://www.visittrento.it/it/ristoranti/dolcemente-marzari"
+    },
+    {
+      "id": "real-202",
+      "regionId": "17",
+      "subTagId": "9",
+      "city": "Trento",
+      "place": "Forsterbräu Trento",
+      "sourceUrl": "https://www.forst-trento.it/location/"
+    },
+    {
+      "id": "real-203",
+      "regionId": "17",
+      "subTagId": "22",
+      "city": "Trento",
+      "place": "Piazza del Duomo",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Duomo_(Trento)"
+    },
+    {
+      "id": "real-204",
+      "regionId": "17",
+      "subTagId": "22",
+      "city": "Bolzano",
+      "place": "Piazza Walther",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_Walther"
+    },
+    {
+      "id": "real-205",
+      "regionId": "18",
+      "subTagId": "1",
+      "city": "Perugia",
+      "place": "Galleria nazionale dell'Umbria",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Galleria_nazionale_dell'Umbria"
+    },
+    {
+      "id": "real-206",
+      "regionId": "18",
+      "subTagId": "7",
+      "city": "Perugia",
+      "place": "Palazzo dei Priori",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_dei_Priori_(Perugia)"
+    },
+    {
+      "id": "real-207",
+      "regionId": "18",
+      "subTagId": "5",
+      "city": "Perugia",
+      "place": "Rocca Paolina",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Rocca_Paolina"
+    },
+    {
+      "id": "real-208",
+      "regionId": "18",
+      "subTagId": "4",
+      "city": "Assisi",
+      "place": "Basilica di San Francesco",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_San_Francesco"
+    },
+    {
+      "id": "real-209",
+      "regionId": "18",
+      "subTagId": "4",
+      "city": "Orvieto",
+      "place": "Duomo di Orvieto",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Duomo_di_Orvieto"
+    },
+    {
+      "id": "real-210",
+      "regionId": "18",
+      "subTagId": "18",
+      "city": "Terni",
+      "place": "Cascata delle Marmore",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cascata_delle_Marmore"
+    },
+    {
+      "id": "real-211",
+      "regionId": "18",
+      "subTagId": "14",
+      "city": "Campello sul Clitunno",
+      "place": "Fonti del Clitunno",
+      "sourceUrl": "https://www.visitcampello.it/it/w/le-fonti-del-clitunno"
+    },
+    {
+      "id": "real-212",
+      "regionId": "18",
+      "subTagId": "14",
+      "city": "Perugia",
+      "place": "Orto botanico dell'Università di Perugia",
+      "sourceUrl": "https://cams.unipg.it/orti-musei-e-collezioni/orto-botanico/sede"
+    },
+    {
+      "id": "real-213",
+      "regionId": "18",
+      "subTagId": "13",
+      "city": "Perugia",
+      "place": "Pasticceria Sandri",
+      "sourceUrl": "https://sandridal1860.it/storia/"
+    },
+    {
+      "id": "real-214",
+      "regionId": "18",
+      "subTagId": "12",
+      "city": "Perugia",
+      "place": "Antica Latteria",
+      "sourceUrl": "https://www.italia.it/it/umbria/perugia/dove-mangiare/bar-antica-latteria-dal-1925"
+    },
+    {
+      "id": "real-215",
+      "regionId": "18",
+      "subTagId": "22",
+      "city": "Perugia",
+      "place": "Piazza IV Novembre",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_IV_Novembre"
+    },
+    {
+      "id": "real-216",
+      "regionId": "18",
+      "subTagId": "22",
+      "city": "Assisi",
+      "place": "Piazza del Comune",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_del_Comune_(Assisi)"
+    },
+    {
+      "id": "real-217",
+      "regionId": "19",
+      "subTagId": "3",
+      "city": "Aosta",
+      "place": "Teatro romano di Aosta",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Teatro_romano_di_Aosta"
+    },
+    {
+      "id": "real-218",
+      "regionId": "19",
+      "subTagId": "2",
+      "city": "Aosta",
+      "place": "Arco di Augusto",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Arco_di_Augusto_(Aosta)"
+    },
+    {
+      "id": "real-219",
+      "regionId": "19",
+      "subTagId": "3",
+      "city": "Aosta",
+      "place": "Criptoportico forense",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Criptoportico_forense"
+    },
+    {
+      "id": "real-220",
+      "regionId": "19",
+      "subTagId": "5",
+      "city": "Fénis",
+      "place": "Castello di Fénis",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Castello_di_F%C3%A9nis"
+    },
+    {
+      "id": "real-221",
+      "regionId": "19",
+      "subTagId": "5",
+      "city": "Bard",
+      "place": "Forte di Bard",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Forte_di_Bard"
+    },
+    {
+      "id": "real-222",
+      "regionId": "19",
+      "subTagId": "14",
+      "city": "Cogne",
+      "place": "Giardino botanico alpino Paradisia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Giardino_botanico_alpino_Paradisia"
+    },
+    {
+      "id": "real-223",
+      "regionId": "19",
+      "subTagId": "18",
+      "city": "Cogne",
+      "place": "Cascate di Lillaz",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cascate_di_Lillaz"
+    },
+    {
+      "id": "real-224",
+      "regionId": "19",
+      "subTagId": "16",
+      "city": "Valtournenche",
+      "place": "Lago Blu",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Lago_Blu_(Valtournenche)"
+    },
+    {
+      "id": "real-225",
+      "regionId": "19",
+      "subTagId": "12",
+      "city": "Aosta",
+      "place": "Caffè Nazionale",
+      "sourceUrl": "https://www.lovevda.it/it/banca-dati/16/ristoranti/aosta/paolo-griffa-al-caffe-nazionale/1484"
+    },
+    {
+      "id": "real-226",
+      "regionId": "19",
+      "subTagId": "9",
+      "city": "Aosta",
+      "place": "Ad Forum",
+      "sourceUrl": "https://www.adforum-enoteca.com/contatti"
+    },
+    {
+      "id": "real-227",
+      "regionId": "19",
+      "subTagId": "22",
+      "city": "Aosta",
+      "place": "Piazza Émile Chanoux",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_%C3%89mile_Chanoux"
+    },
+    {
+      "id": "real-228",
+      "regionId": "19",
+      "subTagId": "21",
+      "city": "Étroubles",
+      "place": "Borgo di Étroubles",
+      "sourceUrl": "https://it.wikipedia.org/wiki/%C3%89troubles"
+    },
+    {
+      "id": "real-229",
+      "regionId": "20",
+      "subTagId": "7",
+      "city": "Venezia",
+      "place": "Palazzo Ducale",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Ducale_(Venezia)"
+    },
+    {
+      "id": "real-230",
+      "regionId": "20",
+      "subTagId": "4",
+      "city": "Venezia",
+      "place": "Basilica di San Marco",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Basilica_di_San_Marco"
+    },
+    {
+      "id": "real-231",
+      "regionId": "20",
+      "subTagId": "1",
+      "city": "Venezia",
+      "place": "Gallerie dell'Accademia",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Gallerie_dell'Accademia"
+    },
+    {
+      "id": "real-232",
+      "regionId": "20",
+      "subTagId": "2",
+      "city": "Verona",
+      "place": "Arena di Verona",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Arena_di_Verona"
+    },
+    {
+      "id": "real-233",
+      "regionId": "20",
+      "subTagId": "4",
+      "city": "Padova",
+      "place": "Cappella degli Scrovegni",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Cappella_degli_Scrovegni"
+    },
+    {
+      "id": "real-234",
+      "regionId": "20",
+      "subTagId": "14",
+      "city": "Padova",
+      "place": "Orto botanico di Padova",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Orto_botanico_di_Padova"
+    },
+    {
+      "id": "real-235",
+      "regionId": "20",
+      "subTagId": "14",
+      "city": "Verona",
+      "place": "Giardino Giusti",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Palazzo_Giusti_del_Giardino"
+    },
+    {
+      "id": "real-236",
+      "regionId": "20",
+      "subTagId": "14",
+      "city": "Vicenza",
+      "place": "Parco Querini",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Parco_Querini"
+    },
+    {
+      "id": "real-237",
+      "regionId": "20",
+      "subTagId": "12",
+      "city": "Venezia",
+      "place": "Caffè Florian",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Caff%C3%A8_Florian"
+    },
+    {
+      "id": "real-238",
+      "regionId": "20",
+      "subTagId": "12",
+      "city": "Padova",
+      "place": "Caffè Pedrocchi",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Caff%C3%A8_Pedrocchi"
+    },
+    {
+      "id": "real-239",
+      "regionId": "20",
+      "subTagId": "22",
+      "city": "Venezia",
+      "place": "Piazza San Marco",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_San_Marco"
+    },
+    {
+      "id": "real-240",
+      "regionId": "20",
+      "subTagId": "22",
+      "city": "Verona",
+      "place": "Piazza delle Erbe",
+      "sourceUrl": "https://it.wikipedia.org/wiki/Piazza_delle_Erbe_(Verona)"
+    }
+  ]
+}

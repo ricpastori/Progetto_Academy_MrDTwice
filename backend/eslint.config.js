@@ -9,7 +9,7 @@ module.exports = defineConfig([
     ignores: ['node_modules/**', 'coverage/**', 'dist/**'],
   },
   {
-    files: ['src/**/*.js'],
+    files: ['src/**/*.js', '*.js', 'test/**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 'latest',

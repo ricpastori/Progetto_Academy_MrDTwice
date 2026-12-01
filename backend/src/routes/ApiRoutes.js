@@ -4,11 +4,16 @@ const express = require(`express`);
 const router = express.Router();
 
 const multer = require('multer');
+const { imageExtensions, maxImageSize } = require('../services/local-storage');
 
 // Configurazione dello storage in memoria RAM per Multer
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024 },
+  limits: { fileSize: maxImageSize },
+  fileFilter: (_req, file, callback) => {
+    if (imageExtensions[file.mimetype]) return callback(null, true);
+    callback(Object.assign(new Error('Sono accettati file JPG, PNG e WEBP.'), { status: 400 }));
+  },
 });
 
 // Service che contiene le query e le operazioni sul database.
@@ -23,9 +28,9 @@ router.get(`/api/region`, async (req, res) => {
     const { regionId } = req.query;
 
     if (regionId) {
-      region = await apiService.getRegionById(regionId);
+      region = await apiService.getRegionById(regionId, req.language);
     } else {
-      region = await apiService.getRegions();
+      region = await apiService.getRegions(req.language);
     }
 
     res.status(200).json(region);
@@ -48,7 +53,7 @@ router.get('/api/region/contents-count', async (req, res) => {
 // Restituisce tutti i tag usati per classificare i contenuti.
 router.get(`/api/tag`, async (req, res) => {
   try {
-    const tags = await apiService.getTags();
+    const tags = await apiService.getTags(req.language);
 
     res.status(200).json(tags);
   } catch (error) {
@@ -67,11 +72,11 @@ router.get('/api/content', async (req, res) => {
     const { regionId, tagId } = req.query;
 
     if (regionId && tagId) {
-      content = await apiService.getContentsByRegionAndTag(regionId, tagId);
+      content = await apiService.getContentsByRegionAndTag(regionId, tagId, req.language);
     } else if (regionId) {
-      content = await apiService.getContentsByRegion(regionId);
+      content = await apiService.getContentsByRegion(regionId, req.language);
     } else {
-      content = await apiService.getContents();
+      content = await apiService.getContents(req.language);
     }
 
     if (!content || content.length === 0) {
@@ -87,13 +92,13 @@ router.get('/api/content', async (req, res) => {
 // GET /api/content/top-liked-by-region
 // Restituisce i dieci contenuti con più like.
 router.get('/api/content/top-liked-by-region', async (req, res) => {
-  const content = await apiService.getMostLikedContentByRegion();
+  const content = await apiService.getMostLikedContentByRegion(req.language);
 
   res.status(200).json(content);
 });
 
 router.get('/api/content/latest-by-region', async (req, res) => {
-  const content = await apiService.getLatestContentByRegion();
+  const content = await apiService.getLatestContentByRegion(req.language);
 
   res.status(200).json(content);
 });
@@ -102,7 +107,7 @@ router.get('/api/content/latest-by-region', async (req, res) => {
 // Restituisce un singolo contenuto per la pagina dettaglio.
 router.get('/api/content/:id', async (req, res) => {
   try {
-    const content = await apiService.getContentById(req.params.id);
+    const content = await apiService.getContentById(req.params.id, req.language);
 
     if (!content) {
       return res.status(404).json({ error: 'Not found' });
@@ -118,7 +123,7 @@ router.get('/api/content/:id', async (req, res) => {
 // Restituisce tutti i sotto-tag disponibili.
 router.get(`/api/sub-tag`, async (req, res) => {
   try {
-    const subTags = await apiService.getSubTags();
+    const subTags = await apiService.getSubTags(req.language);
 
     res.status(200).json(subTags);
   } catch (error) {
@@ -130,11 +135,11 @@ router.get(`/api/sub-tag`, async (req, res) => {
 // Crea un nuovo contenuto usando i dati inviati nel body della richiesta.
 router.post(`/api/content`, async (req, res) => {
   try {
-    const content = await apiService.createContent(req.body);
+    const content = await apiService.createContent(req.body, req.language);
 
     res.status(201).json(content);
   } catch (error) {
-    res.status(500).json({
+    res.status(error.status || 500).json({
       error: error.message,
     });
   }
@@ -146,7 +151,9 @@ router.post('/api/content/like', async (req, res) => {
   try {
     const { id } = req.query;
 
-    const content = await apiService.addLike(id);
+    const content = await apiService.addLike(id, req.language);
+
+    if (!content) return res.status(404).json({ error: 'Not found' });
 
     res.status(200).json(content);
   } catch (error) {
@@ -162,7 +169,9 @@ router.post('/api/content/dislike', async (req, res) => {
   try {
     const { id } = req.query;
 
-    const content = await apiService.addDislike(id);
+    const content = await apiService.addDislike(id, req.language);
+
+    if (!content) return res.status(404).json({ error: 'Not found' });
 
     res.status(200).json(content);
   } catch (error) {
@@ -179,8 +188,11 @@ router.post('/api/upload', upload.single('image'), async (req, res) => {
       return res.status(400).json({ error: 'Nessun file ricevuto.' });
     }
 
-    // Chiamata al servizio per caricare su Supabase
-    const publicUrl = await apiService.uploadImageToSupabase(req.file);
+    // Upload locale. Il precedente connettore Supabase è conservato commentato.
+    const publicUrl = await apiService.uploadImage(
+      req.file,
+      `${req.protocol}://${req.get('host')}`,
+    );
 
     if (!publicUrl) {
       return res.status(500).json({ error: 'Caricamento fallito.' });

@@ -1,35 +1,31 @@
-require('dotenv').config();
+const path = require('node:path');
+const fs = require('node:fs');
+const { DatabaseSync } = require('node:sqlite');
+const { seedDatabase } = require('./src/database/seed');
+const { seedTranslations } = require('./src/database/translations');
 
-const { Client } = require('pg');
+require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 
-const client = new Client({
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  ssl: {
-    rejectUnauthorized: false
-  }
-});
+// I connettori PostgreSQL/Supabase sono conservati, commentati, in
+// src/integrations/supabase-reference.js. In locale non vengono caricati.
+const databasePath =
+  process.env.SQLITE_PATH === ':memory:'
+    ? ':memory:'
+    : path.resolve(__dirname, process.env.SQLITE_PATH || 'data/mrdtwice.sqlite');
 
-async function initDatabase() {
-  await client.connect();
+if (databasePath !== ':memory:') fs.mkdirSync(path.dirname(databasePath), { recursive: true });
 
-  const res = await client.query(
-    'SELECT current_database();'
-  );
+const database = new DatabaseSync(databasePath);
+database.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000;');
 
-  console.log(
-    'Connesso al database:',
-    res.rows[0].current_database
-  );
-
-
+function initDatabase() {
+  database.exec(fs.readFileSync(path.join(__dirname, 'src/database/schema.sql'), 'utf8'));
+  const existingCatalog = database
+    .prepare('SELECT version FROM seed_versions WHERE version = ?')
+    .get('real-places-240-v2');
+  seedDatabase(database);
+  seedTranslations(database, { backupExisting: !!existingCatalog });
+  return database;
 }
 
-module.exports = {
-  client,
-  initDatabase
-};
-
+module.exports = { database, databasePath, initDatabase };
